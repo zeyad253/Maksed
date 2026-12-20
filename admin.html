@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم مكسب — Server Control Panel</title>
+<style>
+:root {
+  --bg:#08090d; --card:#11141f; --card2:#171b2b;
+  --line:rgba(255,255,255,.1); --text:#f3f5fa; --muted:#9aa3b8;
+  --green:#1de9a0; --red:#ff475a; --amber:#ffb732; --blue:#38bdf8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 90% -10%,rgba(255,71,90,.14),transparent 60%),var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;padding:18px;min-height:100vh}
+.wrap{max-width:1120px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.top h1{margin:0;font-size:22px}
+.top small{color:var(--muted)}
+.card{background:linear-gradient(155deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.kpi{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi small{display:block;color:var(--muted);font-size:12px}
+.kpi strong{font-size:22px;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select{background:rgba(0,0,0,.45);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 12px;font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--blue)}
+button{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer;color:#fff;background:#262d42}
+button:hover:not(:disabled){filter:brightness(1.08)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.ok{background:linear-gradient(180deg,#1de9a0,#0fb67a);color:#04170f}
+.warn{background:linear-gradient(180deg,#ffb732,#d98a00);color:#1b1200}
+.danger{background:linear-gradient(180deg,#ff475a,#c41d31)}
+.info{background:linear-gradient(180deg,#38bdf8,#0284c7);color:#041521}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800}
+.pill.ok{background:rgba(29,233,160,.16);color:var(--green)}
+.pill.ban{background:rgba(255,71,90,.2);color:#ff7a88}
+.pill.ret{background:rgba(255,183,50,.18);color:var(--amber)}
+.pill.role{background:rgba(56,189,248,.18);color:var(--blue)}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--muted);font-size:12px}
+.log{max-height:220px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:12px;background:rgba(0,0,0,.35);border-radius:12px;padding:10px;border:1px solid var(--line)}
+.log div{padding:3px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.perm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.perm-box{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:12px}
+.perm-box h3{margin:0 0 8px;font-size:15px;display:flex;align-items:center;justify-content:space-between}
+.chk{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:13px;cursor:pointer}
+.chk input{width:auto;margin:0}
+.hidden{display:none!important}
+
+/* Login Overlay */
+.login-screen{
+  position:fixed;inset:0;z-index:100;
+  background:radial-gradient(900px 500px at 80% 0%,rgba(56,189,248,.14),transparent 60%),var(--bg);
+  display:flex;align-items:center;justify-content:center;padding:18px;
+}
+.login-card{
+  width:100%;max-width:420px;
+  background:linear-gradient(155deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:22px;padding:24px;
+  box-shadow:0 24px 70px rgba(0,0,0,.7);
+}
+.login-card h2{margin:0 0 6px;font-size:22px}
+.login-card p{margin:0 0 18px;color:var(--muted);font-size:13.5px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:13px;color:var(--muted)}
+.field input{width:100%;padding:12px 14px;font-size:15px;direction:ltr;text-align:center}
+.login-err{color:#ff7a88;font-size:13px;min-height:20px;margin:4px 0 8px;text-align:center}
+</style>
+</head>
+<body>
+
+<!-- شاشة الدخول الواحدة بالـ ID والباسورد -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <h2>🔐 دخول لوحة التحكم</h2>
+    <p>أدخل الـ ID والباسورد الخاصين بك (مشرف رئيسي أو مشرف فرعي)</p>
+    <div class="field">
+      <label for="loginId">الـ ID</label>
+      <input id="loginId" type="text" placeholder="مثال: OWNER-01" autocomplete="username">
+    </div>
+    <div class="field">
+      <label for="loginPass">الباسورد</label>
+      <input id="loginPass" type="password" placeholder="أدخل الباسورد" autocomplete="current-password">
+    </div>
+    <div id="loginErr" class="login-err"></div>
+    <button id="loginBtn" class="ok" type="button" style="width:100%;padding:12px;font-size:16px">دخول</button>
+  </div>
+</div>
+
+<div id="appWrap" class="wrap hidden">
+  <div class="top">
+    <div>
+      <h1>🎛️ برنامج تحكم مكسب (Server Control Panel)</h1>
+      <small>نظام 3 حسابات: مشرف رئيسي (يتحكم في المشرفين) + مشرفين فرعيين (صلاحيات كاملة على اللاعبين فقط)</small>
+    </div>
+    <div class="row">
+      <span id="activeRoleBadge" class="pill role">—</span>
+      <button id="refreshBtn" class="info" type="button">تحديث البيانات</button>
+      <button id="exportBtn" type="button">تصدير JSON</button>
+      <button id="logoutBtn" class="danger" type="button">خروج</button>
+    </div>
+  </div>
+
+  <div class="card" id="connCard">
+    <div class="row" style="margin-bottom:10px">
+      <input id="sbUrl" style="flex:2;min-width:240px" value="https://wgjaenfsllbhlecojwyb.supabase.co" placeholder="Supabase URL">
+      <input id="sbKey" style="flex:2;min-width:240px" value="sb_publishable_X8hRO_l3_Rhuul-cUQThSA_HTy6r0kq" placeholder="Supabase Publishable / Anon Key">
+      <button id="saveCfgBtn" class="ok" type="button">حفظ الاتصال</button>
+    </div>
+    <div class="grid3">
+      <div class="kpi"><small>إجمالي الحسابات</small><strong id="kTotal">0</strong></div>
+      <div class="kpi"><small>مجموع الأرصدة</small><strong id="kBal">0</strong></div>
+      <div class="kpi"><small>الحسابات المحظورة</small><strong id="kBan">0</strong></div>
+      <div class="kpi"><small>IDs خارجة (Retired)</small><strong id="kRet">0</strong></div>
+    </div>
+  </div>
+
+  <!-- خاص بالمشرف الرئيسي فقط -->
+  <div class="card hidden" id="ownerPermsCard">
+    <h2 style="margin:0 0 10px;font-size:16px">🛡️ إدارة المشرفين الفرعيين (للمشرف الرئيسي فقط)</h2>
+    <div class="perm-grid" id="permGrid"></div>
+    <div class="row" style="margin-top:12px">
+      <button id="savePermsBtn" class="ok" type="button">حفظ بيانات وصلاحيات المشرفين</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 10px;font-size:16px">إجراء سريع على ID</h2>
+    <div class="row">
+      <input id="targetId" placeholder="مثال: 0654000123" style="width:180px;direction:ltr">
+      <input id="deltaInput" type="number" step="0.01" placeholder="مبلغ الإيداع / السحب (+ أو -)" style="width:210px">
+      <button id="addBalBtn" class="ok" type="button">+ إيداع</button>
+      <button id="subBalBtn" class="warn" type="button">- سحب</button>
+      <input id="setBalInput" type="number" step="0.01" placeholder="تعيين رصيد مباشر" style="width:170px">
+      <button id="setBalBtn" class="info" type="button">تعيين الرصيد</button>
+      <button id="banBtn" class="danger" type="button">حظر</button>
+      <button id="unbanBtn" type="button">فك الحظر</button>
+      <button id="retireBtn" class="danger" type="button">خروج ID نهائي</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <h2 style="margin:0;font-size:16px">قائمة الحسابات</h2>
+      <input id="searchInp" placeholder="بحث بالاسم أو ID أو البريد..." style="width:260px">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>الاسم</th>
+            <th>البريد</th>
+            <th>النوع</th>
+            <th>الرصيد</th>
+            <th>الحالة</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="profilesBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 8px;font-size:16px">سجل العمليات اللحظي</h2>
+    <div id="logBox" class="log"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const ADMIN_CMD_KEY = 'makseb.admin.commands.v1';
+  const STAFF_KEY = 'makseb.staff.accounts.v4';
+  const SESSION_KEY = 'makseb.staff.session.v4';
+  const chan = ('BroadcastChannel' in window) ? new BroadcastChannel('makseb-admin-channel') : null;
+
+  // 3 حسابات ثابتة: مشرف رئيسي + مشرفان فرعيان
+  const DEFAULT_STAFF = {
+    owner: {
+      id: 'OWNER-01',
+      pass: 'Owner@2026',
+      label: 'مشرف رئيسي',
+      canDeposit: true, canWithdraw: true, canSetBalance: true, canBan: true, canRetire: true, canConfig: true
+    },
+    sub1: {
+      id: 'SUB-01',
+      pass: 'Sub1@2026',
+      label: 'مشرف فرعي 1',
+      canDeposit: true, canWithdraw: true, canSetBalance: true, canBan: true, canRetire: true, canConfig: false
+    },
+    sub2: {
+      id: 'SUB-02',
+      pass: 'Sub2@2026',
+      label: 'مشرف فرعي 2',
+      canDeposit: true, canWithdraw: true, canSetBalance: true, canBan: true, canRetire: true, canConfig: false
+    }
+  };
+
+  function loadStaff() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STAFF_KEY) || 'null');
+      if (!raw) return structuredClone(DEFAULT_STAFF);
+      return {
+        owner: { ...DEFAULT_STAFF.owner, ...(raw.owner || {}), canDeposit: true, canWithdraw: true, canSetBalance: true, canBan: true, canRetire: true, canConfig: true },
+        sub1:  { ...DEFAULT_STAFF.sub1, ...(raw.sub1 || {}) },
+        sub2:  { ...DEFAULT_STAFF.sub2, ...(raw.sub2 || {}) }
+      };
+    } catch { return structuredClone(DEFAULT_STAFF); }
+  }
+
+  let staff = loadStaff();
+  let currentRole = sessionStorage.getItem(SESSION_KEY) || null;
+  let profiles = [];
+  let retired = new Set();
+
+  const cfg = () => ({
+    url: ($('#sbUrl').value || 'https://wgjaenfsllbhlecojwyb.supabase.co').replace(/\/+$/, ''),
+    key: ($('#sbKey').value || 'sb_publishable_X8hRO_l3_Rhuul-cUQThSA_HTy6r0kq').trim()
+  });
+
+  function log(msg) {
+    const d = document.createElement('div');
+    const who = currentRole && staff[currentRole] ? staff[currentRole].id : 'SYSTEM';
+    d.textContent = `[${new Date().toLocaleTimeString('ar-EG')}] (${who}) ${msg}`;
+    $('#logBox').prepend(d);
+  }
+
+  function perm() {
+    return currentRole && staff[currentRole] ? staff[currentRole] : DEFAULT_STAFF.sub1;
+  }
+
+  function showApp(show) {
+    $('#loginScreen').classList.toggle('hidden', show);
+    $('#appWrap').classList.toggle('hidden', !show);
+  }
+
+  function applyRoleUI() {
+    if (!currentRole || !staff[currentRole]) { showApp(false); return; }
+    showApp(true);
+    const isOwner = currentRole === 'owner';
+    const p = perm();
+    $('#activeRoleBadge').textContent = `${p.label} (${p.id})`;
+    $('#ownerPermsCard').classList.toggle('hidden', !isOwner);
+
+    $('#sbUrl').disabled = !p.canConfig;
+    $('#sbKey').disabled = !p.canConfig;
+    $('#saveCfgBtn').disabled = !p.canConfig;
+
+    $('#deltaInput').disabled = !(p.canDeposit || p.canWithdraw);
+    $('#addBalBtn').disabled = !p.canDeposit;
+    $('#subBalBtn').disabled = !p.canWithdraw;
+    $('#setBalInput').disabled = !p.canSetBalance;
+    $('#setBalBtn').disabled = !p.canSetBalance;
+    $('#banBtn').disabled = !p.canBan;
+    $('#unbanBtn').disabled = !p.canBan;
+    $('#retireBtn').disabled = !p.canRetire;
+  }
+
+  function renderOwnerPermEditor() {
+    const grid = $('#permGrid');
+    grid.innerHTML = ['sub1', 'sub2'].map(k => {
+      const s = staff[k];
+      return `<div class="perm-box" data-role="${k}">
+        <h3><span>${s.label}</span><span class="pill role">فرعي</span></h3>
+        <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px">ID المشرف</label>
+        <input class="p-id" type="text" value="${s.id}" style="width:100%;margin-bottom:8px;direction:ltr">
+        <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px">باسورد المشرف</label>
+        <input class="p-pass" type="text" value="${s.pass}" style="width:100%;margin-bottom:8px;direction:ltr">
+        <label class="chk"><input type="checkbox" class="p-dep" ${s.canDeposit ? 'checked' : ''}> إيداع نقاط (+)</label>
+        <label class="chk"><input type="checkbox" class="p-wit" ${s.canWithdraw ? 'checked' : ''}> سحب نقاط (-)</label>
+        <label class="chk"><input type="checkbox" class="p-set" ${s.canSetBalance ? 'checked' : ''}> تعيين رصيد مباشر</label>
+        <label class="chk"><input type="checkbox" class="p-ban" ${s.canBan ? 'checked' : ''}> حظر / فك حظر</label>
+        <label class="chk"><input type="checkbox" class="p-ret" ${s.canRetire ? 'checked' : ''}> خروج ID نهائي</label>
+      </div>`;
+    }).join('');
+  }
+
+  function doLogin() {
+    const idIn = $('#loginId').value.trim();
+    const passIn = $('#loginPass').value;
+    $('#loginErr').textContent = '';
+
+    const matchedKey = Object.keys(staff).find(k =>
+      staff[k].id.toLowerCase() === idIn.toLowerCase() && staff[k].pass === passIn
+    );
+
+    if (!matchedKey) {
+      $('#loginErr').textContent = 'الـ ID أو الباسورد غير صحيح';
+      return;
+    }
+
+    currentRole = matchedKey;
+    sessionStorage.setItem(SESSION_KEY, currentRole);
+    $('#loginPass').value = '';
+    renderOwnerPermEditor();
+    applyRoleUI();
+    log('تم تسجيل الدخول بنجاح.');
+    loadAll();
+  }
+
+  $('#loginBtn').addEventListener('click', doLogin);
+  $('#loginPass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+  $('#loginId').addEventListener('keydown', e => { if (e.key === 'Enter') $('#loginPass').focus(); });
+
+  $('#logoutBtn').addEventListener('click', () => {
+    log('تم تسجيل الخروج.');
+    currentRole = null;
+    sessionStorage.removeItem(SESSION_KEY);
+    $('#loginId').value = '';
+    $('#loginPass').value = '';
+    applyRoleUI();
+  });
+
+  function broadcastCmd(cmd) {
+    if (chan) chan.postMessage(cmd);
+    try { localStorage.setItem(ADMIN_CMD_KEY, JSON.stringify({ ...cmd, by: currentRole, ts: Date.now() })); } catch {}
+  }
+
+  async function rpc(fn, body) {
+    const { url, key } = cfg();
+    const res = await fetch(`${url}/rest/v1/rpc/${fn}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': key, 'Authorization': 'Bearer ' + key },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.message || data.hint || ('HTTP ' + res.status));
+    return data;
+  }
+
+  async function loadAll() {
+    if (!currentRole) return;
+    const { url, key } = cfg();
+    try {
+      const [pRes, rRes] = await Promise.all([
+        fetch(`${url}/rest/v1/profiles?select=*&order=updated_at.desc&limit=500`, { headers: { apikey: key, Authorization: 'Bearer ' + key } }),
+        fetch(`${url}/rest/v1/retired_real_ids?select=player_id&limit=5000`, { headers: { apikey: key, Authorization: 'Bearer ' + key } })
+      ]);
+      const pData = await pRes.json().catch(() => ([]));
+      profiles = Array.isArray(pData) ? pData : [];
+      const rRows = await rRes.json().catch(() => ([]));
+      retired = new Set(Array.isArray(rRows) ? rRows.map(x => String(x.player_id)) : []);
+      render();
+      log(`تم تحديث ${profiles.length} حساب من السيرفر.`);
+    } catch (e) {
+      log('خطأ في الاتصال بالسيرفر: ' + e.message);
+    }
+  }
+
+  function render() {
+    const q = ($('#searchInp').value || '').trim().toLowerCase();
+    const filtered = profiles.filter(p =>
+      !q ||
+      String(p.player_id || '').toLowerCase().includes(q) ||
+      String(p.display_name || '').toLowerCase().includes(q) ||
+      String(p.email || '').toLowerCase().includes(q)
+    );
+    $('#kTotal').textContent = profiles.length;
+    $('#kBal').textContent = profiles.reduce((s, p) => s + Number(p.balance || 0), 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+    $('#kBan').textContent = profiles.filter(p => p.is_banned).length;
+    $('#kRet').textContent = retired.size;
+
+    $('#profilesBody').innerHTML = filtered.map(p => {
+      const isRet = p.is_retired || retired.has(String(p.player_id));
+      const status = isRet ? '<span class="pill ret">خارج ID</span>'
+        : p.is_banned ? '<span class="pill ban">محظور</span>'
+        : '<span class="pill ok">نشط</span>';
+      return `<tr>
+        <td style="direction:ltr;font-weight:800">${p.player_id}</td>
+        <td>${p.display_name || '—'}</td>
+        <td style="direction:ltr">${p.email || '—'}</td>
+        <td>${p.account_type || 'real'}</td>
+        <td style="direction:ltr;font-weight:800">${Number(p.balance || 0).toLocaleString('en-US', { maximumFractionDigits: 2 })}</td>
+        <td>${status}</td>
+        <td><button onclick="window.__pickId('${p.player_id}', ${Number(p.balance || 0)})">اختيار</button></td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="7" style="text-align:center;color:#9aa3b8">لا توجد حسابات</td></tr>';
+  }
+
+  window.__pickId = (id, bal) => {
+    $('#targetId').value = id;
+    $('#setBalInput').value = bal;
+    log('تم تحديد الحساب ' + id);
+  };
+
+  $('#savePermsBtn').addEventListener('click', () => {
+    if (currentRole !== 'owner') return alert('المشرف الرئيسي فقط يقدر يغير بيانات المشرفين الفرعيين');
+    document.querySelectorAll('#permGrid .perm-box').forEach(box => {
+      const k = box.dataset.role;
+      const id = box.querySelector('.p-id').value.trim();
+      const pass = box.querySelector('.p-pass').value;
+      if (id) staff[k].id = id;
+      if (pass) staff[k].pass = pass;
+      staff[k].canDeposit = box.querySelector('.p-dep').checked;
+      staff[k].canWithdraw = box.querySelector('.p-wit').checked;
+      staff[k].canSetBalance = box.querySelector('.p-set').checked;
+      staff[k].canBan = box.querySelector('.p-ban').checked;
+      staff[k].canRetire = box.querySelector('.p-ret').checked;
+    });
+    localStorage.setItem(STAFF_KEY, JSON.stringify(staff));
+    applyRoleUI();
+    log('تم حفظ بيانات وصلاحيات المشرفين الفرعيين.');
+  });
+
+  async function applyBalance(mode) {
+    const p = perm();
+    if (mode === 'add' && !p.canDeposit) return alert('ليس لديك صلاحية الإيداع');
+    if (mode === 'sub' && !p.canWithdraw) return alert('ليس لديك صلاحية السحب');
+    if (mode === 'set' && !p.canSetBalance) return alert('ليس لديك صلاحية تعيين الرصيد');
+
+    const id = $('#targetId').value.trim();
+    if (!id) return alert('أدخل ID الحساب');
+    const rawVal = mode === 'set' ? $('#setBalInput').value : $('#deltaInput').value;
+    const val = parseFloat(rawVal);
+    if (!isFinite(val)) return alert('أدخل مبلغًا صحيحًا');
+
+    const cur = profiles.find(x => String(x.player_id) === id);
+    const curBal = cur ? Number(cur.balance || 0) : 0;
+    const nextBal = mode === 'add' ? curBal + val : mode === 'sub' ? Math.max(0, curBal - val) : Math.max(0, val);
+    try {
+      await rpc('admin_set_balance', { p_player_id: id, p_balance: nextBal });
+      broadcastCmd({ type: 'balance', id, balance: nextBal });
+      log(`تحديث رصيد ${id} إلى ${nextBal}`);
+      await loadAll();
+    } catch (e) {
+      log('فشل تحديث الرصيد: ' + e.message);
+    }
+  }
+
+  $('#saveCfgBtn').addEventListener('click', () => {
+    if (!perm().canConfig) return alert('المشرف الرئيسي فقط يقدر يغير إعدادات الاتصال');
+    localStorage.setItem('makseb_sb_url', $('#sbUrl').value.trim());
+    localStorage.setItem('makseb_sb_key', $('#sbKey').value.trim());
+    loadAll();
+  });
+  $('#refreshBtn').addEventListener('click', loadAll);
+  $('#searchInp').addEventListener('input', render);
+  $('#addBalBtn').addEventListener('click', () => applyBalance('add'));
+  $('#subBalBtn').addEventListener('click', () => applyBalance('sub'));
+  $('#setBalBtn').addEventListener('click', () => applyBalance('set'));
+  $('#banBtn').addEventListener('click', async () => {
+    if (!perm().canBan) return alert('ليس لديك صلاحية الحظر');
+    const id = $('#targetId').value.trim(); if (!id) return;
+    try {
+      await rpc('admin_set_ban', { p_player_id: id, p_banned: true, p_reason: 'banned_by_admin' });
+      broadcastCmd({ type: 'ban', id });
+      log('تم حظر ' + id); await loadAll();
+    } catch (e) { log('فشل الحظر: ' + e.message); }
+  });
+  $('#unbanBtn').addEventListener('click', async () => {
+    if (!perm().canBan) return alert('ليس لديك صلاحية فك الحظر');
+    const id = $('#targetId').value.trim(); if (!id) return;
+    try {
+      await rpc('admin_set_ban', { p_player_id: id, p_banned: false, p_reason: '' });
+      broadcastCmd({ type: 'unban', id });
+      log('تم فك الحظر عن ' + id); await loadAll();
+    } catch (e) { log('فشل فك الحظر: ' + e.message); }
+  });
+  $('#retireBtn').addEventListener('click', async () => {
+    if (!perm().canRetire) return alert('ليس لديك صلاحية خروج ID نهائي');
+    const id = $('#targetId').value.trim(); if (!id) return;
+    try {
+      await rpc('exit_real_player_id', { p_player_id: id, p_reason: 'admin_retired' });
+      broadcastCmd({ type: 'exit_id', id });
+      log('تم خروج الـ ID نهائيًا: ' + id); await loadAll();
+    } catch (e) { log('فشل خروج ID: ' + e.message); }
+  });
+  $('#exportBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({ profiles, retired: [...retired] }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'makseb-server-snapshot.json';
+    a.click();
+  });
+
+  const savedUrl = localStorage.getItem('makseb_sb_url');
+  const savedKey = localStorage.getItem('makseb_sb_key');
+  if (savedUrl) $('#sbUrl').value = savedUrl;
+  if (savedKey) $('#sbKey').value = savedKey;
+
+  renderOwnerPermEditor();
+  applyRoleUI();
+  if (currentRole) loadAll();
+  setInterval(() => { if (currentRole) loadAll(); }, 5000);
+})();
+</script>
+</body>
+</html>

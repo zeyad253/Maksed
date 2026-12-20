@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07070a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مكسب">
+<meta name="description" content="مكسب">
+<title>مكسب</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Tahoma,Arial,sans-serif' font-weight='900' font-size='20' fill='%23ff2d3f'%3E%D9%85%D9%83%D8%B3%D8%A8%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#07070a; --bg2:#0e0f14;
+  --red:#ff3d50; --red-d:#c81f31;
+  --green:#1de9a0; --green-d:#0fb67a;
+  --text:#f2f3f7; --muted:rgba(242,243,247,.58);
+  --line:rgba(255,255,255,.09);
+  --r:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{
+  font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",system-ui,sans-serif;
+  min-height:100vh;line-height:1.55;
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(255,61,80,.14),transparent 60%),
+    radial-gradient(800px 500px at 0% 20%,rgba(29,233,160,.08),transparent 60%),
+    linear-gradient(180deg,#07070a,#0b0c10 60%,#07070a);
+  background-attachment:fixed;
+  touch-action:manipulation;
+  -webkit-user-select:none;user-select:none;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:disabled{cursor:not-allowed}
+.glass{
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:0 10px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+/* Notice banner */
+.notice{
+  position:sticky;top:0;z-index:50;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  text-align:center;font-weight:700;font-size:14px;
+  background:linear-gradient(90deg,rgba(120,10,24,.92),rgba(255,61,80,.88),rgba(120,10,24,.92));
+  border-bottom:1px solid rgba(255,255,255,.18);
+  box-shadow:0 6px 24px rgba(255,61,80,.28);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.notice .ni{font-size:16px}
+
+.app{max-width:520px;margin:0 auto;padding:14px 14px 28px}
+
+/* Header */
+.top{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:52px;height:52px;flex:none;border-radius:14px;box-shadow:0 0 0 1px rgba(255,61,80,.35),0 0 22px rgba(255,61,80,.3)}
+.brand h1{margin:0;font-size:24px;letter-spacing:.3px;line-height:1.1}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+.wallet{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
+.wallet small{display:block;color:var(--muted);font-size:12px}
+.wallet strong{font-size:28px;font-weight:800;letter-spacing:.5px;font-variant-numeric:tabular-nums;transition:color .3s,text-shadow .3s}
+.wallet .unit{color:var(--muted);font-size:13px;margin-inline-start:4px}
+#balance.up{animation:flashUp .9s}
+#balance.down{animation:flashDown .9s}
+@keyframes flashUp{0%{color:var(--green);text-shadow:0 0 18px var(--green)}100%{color:var(--text);text-shadow:none}}
+@keyframes flashDown{0%{color:var(--red);text-shadow:0 0 18px var(--red)}100%{color:var(--text);text-shadow:none}}
+
+/* Buttons */
+.btn{
+  min-height:48px;padding:0 18px;border-radius:14px;font-weight:700;font-size:16px;
+  transition:transform .12s,filter .2s,opacity .2s;
+  border:1px solid transparent;
+}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.38;filter:saturate(.4)}
+.btn.primary{background:linear-gradient(180deg,var(--red),var(--red-d));box-shadow:0 6px 22px rgba(255,61,80,.35);color:#fff}
+.btn.success{background:linear-gradient(180deg,var(--green),var(--green-d));box-shadow:0 6px 22px rgba(29,233,160,.28);color:#04170f}
+.btn.ghost{background:rgba(255,255,255,.06);border-color:var(--line)}
+.btn.sm{min-height:38px;padding:0 12px;font-size:13px;border-radius:12px}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+
+/* Tabs */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;margin-bottom:14px}
+.tab{
+  min-height:46px;border-radius:14px;font-weight:700;font-size:14.5px;color:var(--muted);
+  transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px
+}
+.tab.active{
+  color:#fff;background:linear-gradient(180deg,rgba(255,61,80,.34),rgba(255,61,80,.12));
+  box-shadow:inset 0 0 0 1px rgba(255,61,80,.55),0 0 18px rgba(255,61,80,.2);
+}
+
+.panel{display:none;animation:fade .3s}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+
+.round-cd{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:999px;
+  background:rgba(255,183,50,.14);border:1px solid rgba(255,183,50,.4);
+  color:#ffb732;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;
+  margin-inline-start:8px;
+}
+.round-cd.live{background:rgba(29,233,160,.14);border-color:rgba(29,233,160,.4);color:var(--green)}
+
+.status{
+  margin:12px 0;padding:11px 14px;border-radius:14px;font-weight:600;font-size:14.5px;text-align:center;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);min-height:46px;display:flex;align-items:center;justify-content:center
+}
+.status.win{background:rgba(29,233,160,.1);border-color:rgba(29,233,160,.45);color:var(--green)}
+.status.loss{background:rgba(255,61,80,.1);border-color:rgba(255,61,80,.5);color:#ff7a88}
+
+.controls{padding:14px}
+
+.stake-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.stake-head label{margin:0}
+.stake-hint{font-size:12px;font-weight:700;color:rgba(242,243,247,.9)}
+.stake-hint.err{color:#ff4b5e}
+
+.stakerow{display:flex;flex-direction:column;gap:8px}
+.stakerow input{
+  width:100%;min-height:50px;border-radius:14px;padding:0 14px;font-size:20px;font-weight:700;
+  background:rgba(0,0,0,.4);border:1px solid var(--line);outline:none;text-align:center;
+  -moz-appearance:textfield;user-select:text;-webkit-user-select:text
+}
+.stakerow input::-webkit-outer-spin-button,.stakerow input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stakerow input:focus{border-color:rgba(255,61,80,.6);box-shadow:0 0 0 3px rgba(255,61,80,.15)}
+.stakerow input:disabled{opacity:.5}
+.chips{display:flex;gap:6px}
+.chip{
+  flex:1;min-height:36px;border-radius:10px;font-size:13px;font-weight:700;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted)
+}
+.chip:active{background:rgba(255,255,255,.12)}
+
+.insight{margin-top:12px;padding:12px 14px;font-size:13px;color:var(--muted)}
+.insight b{color:var(--text)}
+.insight .tag{display:inline-block;margin-bottom:4px;color:var(--green);font-weight:800;font-size:12px}
+
+/* Plane */
+.stage{position:relative;overflow:hidden;padding:0}
+#planeCanvas{display:block;width:100%;height:250px}
+.bigmult{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;
+  font-size:52px;font-weight:900;font-variant-numeric:tabular-nums;direction:ltr;
+  text-shadow:0 0 30px rgba(255,255,255,.2);transition:color .2s
+}
+.bigmult.run{color:#fff}
+.bigmult.cashed{color:var(--green);text-shadow:0 0 30px rgba(29,233,160,.55)}
+.bigmult.crash{color:var(--red);text-shadow:0 0 30px rgba(255,61,80,.6);animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* Apple grid (Apple of Fortune style) */
+.agrid{
+  padding:12px 10px;display:flex;flex-direction:column;gap:5px;
+  background:linear-gradient(180deg,#1f2624,#181e1c 65%,#131816);
+  border-color:rgba(255,255,255,.1);
+}
+.arow{display:grid;grid-template-columns:58px repeat(5,1fr);gap:6px;align-items:center;opacity:.62;transition:opacity .25s}
+.arow.active,.arow.done,.over .arow{opacity:1}
+.alab{
+  font-size:10.5px;font-weight:800;color:#cfd6d3;text-align:center;direction:ltr;
+  font-variant-numeric:tabular-nums;padding:4px 4px;border-radius:8px;
+  background:#111514;border:1px solid rgba(255,255,255,.12);
+}
+.arow.active .alab{
+  background:#2d5a46;
+  color:#e8f2ed;border-color:#4e7f68;box-shadow:none;
+}
+.tile{
+  height:40px;border-radius:12px;font-size:18px;font-weight:800;color:#d6d0c4;
+  background:#4a3f35;
+  border:2px solid #635548;
+  box-shadow:none;
+  transition:transform .12s,background .25s,border-color .25s,opacity .25s;
+  display:flex;align-items:center;justify-content:center;padding:0;
+}
+.arow.active .tile:not(:disabled){
+  background:#5c4e41;
+  border-color:#8fa699;
+  box-shadow:none;
+  animation:none;color:#f2ede4;
+}
+@keyframes pulse{50%{opacity:.92}}
+.tile:active:not(:disabled){transform:scale(.95)}
+.tile.safe{
+  background:#2b4238;
+  border-color:#5a8570;box-shadow:none;color:#e8f2ed;
+}
+.tile.trap{
+  background:#42282b;
+  border-color:#854f56;box-shadow:none;color:#f2dedf;
+}
+.tile.boom{box-shadow:none;animation:shake .35s}
+.tile.ghost{opacity:.48;filter:none;background:#262b29;border-color:#3a423f}
+
+/* Cups */
+.cupstage{position:relative;height:190px;direction:ltr;overflow:hidden;padding:0}
+.cupfloor{position:absolute;left:6%;right:6%;bottom:22px;height:10px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.14),transparent)}
+.cupwrap{
+  position:absolute;bottom:26px;width:33.3333%;height:130px;left:0;
+  transition:left .28s cubic-bezier(.4,0,.2,1),transform .28s ease,filter .3s;cursor:pointer;outline:none
+}
+.cupwrap.off{cursor:default}
+.cup{
+  position:absolute;bottom:0;left:calc(50% - 46px);width:92px;height:112px;z-index:2;
+  clip-path:polygon(13% 0,87% 0,100% 100%,0 100%);
+  background:linear-gradient(90deg,#6e1b26 0%,#b83242 42%,#8f2532 68%,#59151e 100%);
+  transition:transform .38s cubic-bezier(.3,1.3,.5,1)
+}
+.cup::after{content:"";position:absolute;left:0;right:0;top:20px;height:10px;background:rgba(0,0,0,.28)}
+.cup::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:rgba(255,255,255,.22)}
+.cupwrap.lift .cup{transform:translateY(-82px)}
+.ball{
+  position:absolute;bottom:3px;left:calc(50% - 15px);width:30px;height:30px;border-radius:50%;z-index:1;
+  background:#d8dde4;
+  border:1px solid #9aa3b0;
+  box-shadow:none;
+  transition:transform .32s ease-out,opacity .2s;
+}
+.cupwrap.ball-drop .ball{
+  animation:ballDrop .45s cubic-bezier(.25,.9,.35,1.25) both;
+}
+@keyframes ballDrop{
+  0%{transform:translateY(-130px) scale(.75);opacity:0}
+  60%{transform:translateY(0) scale(1.08);opacity:1}
+  80%{transform:translateY(-16px) scale(.96)}
+  100%{transform:translateY(0) scale(1);opacity:1}
+}
+.cupwrap:not(.hasball) .ball{display:none}
+.cupwrap.win .cup{background:#1d8f66}
+.cupwrap.lose .cup{background:#8f2632}
+.cupwrap.spin-crazy .cup{
+  animation:cupCrazySpin .14s linear infinite;
+  will-change:transform;
+}
+@keyframes cupCrazySpin{
+  0%{transform:scaleX(1) translateY(0)}
+  25%{transform:scaleX(.62) translateY(-6px)}
+  50%{transform:scaleX(1) translateY(2px)}
+  75%{transform:scaleX(.62) translateY(-4px)}
+  100%{transform:scaleX(1) translateY(0)}
+}
+.cup-smoke{
+  position:absolute;inset:0;pointer-events:none;z-index:12;opacity:0;
+  overflow:hidden;
+}
+.cup-smoke::before,.cup-smoke::after{
+  content:"";position:absolute;border-radius:46%;
+  background:radial-gradient(circle,rgba(235,238,242,.99) 0%,rgba(224,228,234,.98) 60%,rgba(215,220,226,0) 100%);
+  will-change:transform,opacity;
+}
+.cup-smoke::before{
+  left:-20%;right:-20%;top:-15%;bottom:-20%;
+}
+.cup-smoke::after{
+  left:-15%;right:-15%;top:-10%;bottom:-15%;
+}
+.cup-smoke.active{
+  animation:smokeCloud 1.55s ease-in-out forwards;
+}
+.cup-smoke.active::before{
+  animation:smokePuffA 1.55s ease-in-out forwards;
+}
+.cup-smoke.active::after{
+  animation:smokePuffB 1.55s ease-in-out forwards;
+}
+@keyframes smokeCloud{
+  0%{opacity:0}
+  18%{opacity:1}
+  72%{opacity:.98}
+  100%{opacity:0}
+}
+@keyframes smokePuffA{
+  0%{transform:translateX(-28px) scale(.82)}
+  50%{transform:translateX(20px) translateY(-10px) scale(1.18)}
+  100%{transform:translateX(42px) translateY(-18px) scale(1.3)}
+}
+@keyframes smokePuffB{
+  0%{transform:translateX(32px) scale(.86)}
+  50%{transform:translateX(-24px) translateY(-8px) scale(1.22)}
+  100%{transform:translateX(-38px) translateY(-16px) scale(1.28)}
+}
+
+/* Stats + history */
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 4px 10px}
+.section-title h2{margin:0;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px}
+.stat{text-align:center}
+.stat small{display:block;color:var(--muted);font-size:11.5px}
+.stat b{font-size:17px;font-variant-numeric:tabular-nums}
+.stat b.pos{color:var(--green)}.stat b.neg{color:#ff7a88}
+.hist{list-style:none;margin:0;padding:6px 12px}
+.hist li{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.hist li:last-child{border-bottom:0}
+.hist .dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.hist li.win .dot{background:var(--green);box-shadow:0 0 10px var(--green)}
+.hist li.loss .dot{background:var(--red);box-shadow:0 0 10px var(--red)}
+.hist .g{font-weight:700;font-size:14.5px}
+.hist .d{color:var(--muted);font-size:12px}
+.hist .amt{font-weight:800;direction:ltr;font-variant-numeric:tabular-nums}
+.hist li.win .amt{color:var(--green)}.hist li.loss .amt{color:#ff7a88}
+.hist .empty{display:block;text-align:center;color:var(--muted);padding:14px 0;border:0}
+.foot{margin-top:18px;text-align:center;color:var(--muted);font-size:12px;padding:0 10px}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);
+  background:#17181f;border:1px solid var(--line);padding:11px 18px;border-radius:14px;font-size:14px;font-weight:600;
+  opacity:0;pointer-events:none;transition:all .25s;z-index:99;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.6)
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+
+/* Account Gate Modal */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:120;
+  background:rgba(4,5,8,.88);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  display:flex;align-items:center;justify-content:center;padding:18px;
+}
+.modal-backdrop.hidden{display:none}
+.modal-card{
+  width:100%;max-width:440px;padding:22px;
+  background:linear-gradient(155deg,rgba(24,26,36,.96),rgba(11,12,18,.98));
+  border:1px solid rgba(255,255,255,.12);border-radius:24px;
+  box-shadow:0 24px 70px rgba(0,0,0,.75);
+}
+.modal-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.modal-head h2{margin:0;font-size:20px}
+.modal-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.acc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.auth-tab{min-height:42px;border-radius:12px;font-weight:800;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted)}
+.auth-tab.active{color:#fff;background:linear-gradient(180deg,rgba(255,61,80,.35),rgba(255,61,80,.14));border-color:rgba(255,61,80,.65)}
+.saved-acc-list{display:flex;flex-direction:column;gap:8px;max-height:190px;overflow:auto;margin-top:8px}
+.saved-acc-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);text-align:right}
+.saved-acc-item strong{display:block;font-size:14px}
+.saved-acc-item small{display:block;color:var(--muted);font-size:11.5px;direction:ltr;text-align:right}
+.free-btn{width:100%;min-height:42px;margin-top:8px;border-radius:12px;font-weight:800;font-size:13.5px;background:linear-gradient(180deg,rgba(56,189,248,.25),rgba(56,189,248,.1));border:1px solid rgba(56,189,248,.5);color:#bae6fd}
+.acc-choice{
+  padding:16px 12px;border-radius:18px;text-align:center;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);
+  transition:transform .15s,border-color .2s,background .2s;
+}
+.acc-choice:active{transform:scale(.97)}
+.acc-choice.demo{border-color:rgba(29,233,160,.35)}
+.acc-choice.real{border-color:rgba(255,61,80,.45)}
+.acc-choice .ico{font-size:28px;display:block;margin-bottom:6px}
+.acc-choice strong{display:block;font-size:15px}
+.acc-choice small{display:block;color:var(--muted);font-size:11.5px;margin-top:4px}
+.name-box{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.name-box.hidden{display:none}
+.name-box input{
+  width:100%;min-height:48px;border-radius:14px;padding:0 14px;font-size:16px;font-weight:700;
+  background:rgba(0,0,0,.45);border:1px solid var(--line);outline:none;
+  user-select:text;-webkit-user-select:text;
+}
+.name-box input:focus{border-color:rgba(255,61,80,.65)}
+.top-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:54px;padding:8px 12px;
+}
+.acc-name-wrap{display:flex;align-items:center;gap:8px;min-width:0}
+.acc-badge{
+  font-size:11px;padding:3px 8px;border-radius:999px;font-weight:800;
+  background:rgba(255,255,255,.08);color:var(--muted);white-space:nowrap;
+}
+.acc-badge.real{background:rgba(255,61,80,.18);color:#ff7a88}
+.acc-badge.demo{background:rgba(29,233,160,.16);color:var(--green)}
+#accTitle{margin:0;font-size:18px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;align-items:center;gap:8px}
+.plus-btn{
+  width:42px;height:42px;border-radius:13px;
+  background:linear-gradient(180deg,var(--green),var(--green-d));
+  color:#04170f;font-size:24px;font-weight:900;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 20px rgba(29,233,160,.32);
+}
+.plus-btn.hidden{display:none}
+.dep-amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.dep-chip{
+  min-height:42px;border-radius:12px;font-weight:800;
+  background:rgba(255,255,255,.07);border:1px solid var(--line);
+}
+.modal-actions{display:flex;gap:8px;margin-top:12px}
+.modal-actions .btn{flex:1}
+
+
+.acc-name-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 8px;border-radius:10px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  transition:background .15s,border-color .15s;
+}
+.acc-name-btn:active{background:rgba(255,255,255,.12)}
+.id-box{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:14px;border-radius:16px;
+  background:rgba(0,0,0,.45);border:1px solid rgba(29,233,160,.28);
+  margin:12px 0;
+}
+.id-box strong{font-size:20px;letter-spacing:1px;color:var(--green);font-variant-numeric:tabular-nums;direction:ltr;user-select:text;-webkit-user-select:text}
+.id-meta{font-size:12.5px;color:var(--muted);line-height:1.6}
+
+
+.fake-ids-card{
+  margin-top:10px;padding:10px 12px;
+  border-radius:16px;
+  background:linear-gradient(180deg,#161b2e,#0f1322);
+  border:1px solid rgba(255,255,255,.09);
+}
+.fake-ids-head{
+  font-size:11.5px;color:rgba(242,243,247,.62);font-weight:700;
+}
+.fake-ids-list{
+  list-style:none;margin:0;padding:0;
+  display:flex;flex-direction:column;gap:4px;
+}
+.fake-id-row{
+  display:grid;grid-template-columns:1.3fr .8fr .7fr 1fr;gap:8px;align-items:center;
+  padding:7px 10px;border-radius:9px;
+  background:rgba(255,255,255,.025);border-bottom:1px solid rgba(255,255,255,.04);
+  font-size:12px;font-variant-numeric:tabular-nums;
+}
+.fake-id-row:last-child{border-bottom:0}
+.fake-id-row .uid{direction:ltr;text-align:right;color:#d6dce8;font-weight:700;letter-spacing:.8px}
+.fake-id-row .stake{direction:ltr;text-align:center;color:#b8c2d6}
+.fake-id-row .mult{direction:ltr;text-align:center;color:rgba(242,243,247,.55);font-weight:800}
+.fake-id-row .mult.cashed{color:#ffb732}
+.fake-id-row .mult.lost{color:#ff4b5e}
+.fake-id-row .win{direction:ltr;text-align:left;color:rgba(242,243,247,.55);font-weight:800}
+.fake-id-row .win.cashed{color:#1de9a0}
+.fake-id-row .win.lost{color:#ff4b5e}
+
+
+.avi-summary{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  margin-top:10px;
+}
+.avi-sum-box{
+  background:linear-gradient(180deg,#181d31,#101424);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;padding:9px 8px;text-align:center;
+}
+.avi-sum-box small{display:block;font-size:11px;color:rgba(242,243,247,.68);margin-bottom:2px}
+.avi-sum-box strong{display:block;font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr}
+.avi-sum-box.bets strong{color:#ffb732}
+.avi-sum-box.tot strong{color:#38bdf8}
+.avi-sum-box.win strong{color:#1de9a0}
+.avi-quick-chips{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;
+}
+.avi-qchip{
+  min-height:34px;border-radius:9px;font-size:12.5px;font-weight:800;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+}
+.avi-qchip:active{background:rgba(255,255,255,.15)}
+.avi-bet-btn{
+  width:100%;min-height:52px;margin-top:10px;border-radius:14px;
+  font-size:16px;font-weight:900;color:#fff;
+  background:linear-gradient(180deg,#ff8c1a,#e56a00);
+  box-shadow:0 6px 22px rgba(229,106,0,.35);
+}
+.avi-bet-btn.cash{
+  background:linear-gradient(180deg,#1de9a0,#0fb67a);
+  color:#04170f;
+}
+.avi-bet-btn:disabled{opacity:.45}
+.fake-id-row{
+  grid-template-columns:1.15fr .85fr .75fr 1.15fr !important;
+}
+
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="top">
+    <div class="glass top-bar">
+      <div class="acc-name-wrap">
+        <button id="accInfoBtn" class="acc-name-btn" type="button" title="عرض بيانات الحساب والـ ID">
+          <h1 id="accTitle">مكسب</h1>
+          <span id="accBadge" class="acc-badge">حساب</span>
+        </button>
+      </div>
+      <div class="top-actions">
+        <button id="exitRealBtn" class="btn primary sm hidden" type="button" style="min-height:38px;padding:0 10px;font-size:12px;border-radius:12px">خروج ID</button>
+        <button id="topUpBtn" class="btn success sm hidden" type="button" style="min-height:38px;padding:0 12px;font-size:13px;border-radius:12px">سحب وإيداع</button>
+        <button id="switchAccBtn" class="btn ghost sm" type="button">تبديل الحساب</button>
+      </div>
+    </div>
+    <div class="wallet glass">
+      <div>
+        <small id="balLabel">الرصيد</small>
+        <strong id="balance">1,000</strong><span class="unit">نقطة</span>
+      </div>
+      <button id="resetBtn" class="btn ghost sm" type="button">إعادة ضبط الرصيد</button>
+    </div>
+  </header>
+
+  <nav class="tabs glass" role="tablist" aria-label="الألعاب">
+    <button class="tab active" role="tab" aria-selected="true" data-tab="plane" type="button">✈ الطيارة</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="apple" type="button">🍎 التفاحة</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="cups" type="button">🥤 الكوبايات</button>
+  </nav>
+
+  <!-- ===== Plane ===== -->
+  <section class="panel active" id="panel-plane">
+    <div class="glass stage" style="background:radial-gradient(circle at 50% 35%,rgba(59,130,246,.22),rgba(10,15,32,.96) 72%)">
+      <canvas id="planeCanvas" aria-label="منحنى المضاعف"></canvas>
+      <div id="planeMult" class="bigmult">1.00×</div>
+    </div>
+    <div id="planeStatus" class="status"><span>العد التنازلي قبل الإقلاع — اكتب رهانك أو اضغط «إطلاق»</span><span id="planeCd" class="round-cd">10s</span></div>
+    <div class="glass controls">
+      <div class="stake-head"><label for="stakePlane">قيمة الرهان (EGP)</label><span id="hint-stakePlane" class="stake-hint"></span></div>
+      <div class="stakerow">
+        <input id="stakePlane" type="number" inputmode="decimal" min="10" max="50000" step="1" placeholder="الحد الأدنى 10 جنيه">
+        <div class="avi-quick-chips" data-target="stakePlane">
+          <button class="chip avi-qchip" data-v="10" type="button">10</button>
+          <button class="chip avi-qchip" data-v="50" type="button">50</button>
+          <button class="chip avi-qchip" data-v="100" type="button">100</button>
+          <button class="chip avi-qchip" data-v="400" type="button">400</button>
+          <button class="chip avi-qchip" data-v="1000" type="button">1000</button>
+          <button class="chip avi-qchip" data-v="5000" type="button">5000</button>
+          <button class="chip avi-qchip" data-v="half" type="button">½</button>
+          <button class="chip avi-qchip" data-v="max" type="button">الأقصى</button>
+        </div>
+      </div>
+      <button id="planeStart" class="avi-bet-btn" type="button">وضع الرهان / إطلاق</button>
+      <button id="planeCash" class="avi-bet-btn cash" type="button" disabled style="margin-top:8px">سحب الأرباح</button>
+      <button id="planeFreeSpin" class="free-btn" type="button">🎁 جولة مجانية (الطيارة)</button>
+    </div>
+    <div class="avi-summary">
+      <div class="avi-sum-box bets"><small>عدد الرهانات</small><strong id="aviCount">0</strong></div>
+      <div class="avi-sum-box tot"><small>مجموع الرهانات</small><strong id="aviTotalStake">0 EGP</strong></div>
+      <div class="avi-sum-box win"><small>مجموع الربح</small><strong id="aviTotalWin">0 EGP</strong></div>
+    </div>
+    <div class="glass fake-ids-card" aria-label="معرّفات حسابات وهمية">
+      <div class="fake-ids-head" style="display:grid;grid-template-columns:1.15fr .85fr .75fr 1.15fr;gap:8px;padding:0 10px 6px;border-bottom:1px solid rgba(255,255,255,.08)">
+        <span style="text-align:right">اسم المستخدم</span>
+        <span style="text-align:center">الرهان</span>
+        <span style="text-align:center">الفرص</span>
+        <span style="text-align:left">الأرباح</span>
+      </div>
+      <ul id="fakeIdsList" class="fake-ids-list"></ul>
+    </div>
+  </section>
+
+  <!-- ===== Apple ===== -->
+  <section class="panel" id="panel-apple">
+    <div class="glass agrid" id="appleGrid" aria-label="شبكة التفاحة"></div>
+    <div id="appleStatus" class="status">ضع رهانك واضغط «جولة جديدة» ثم ابدأ من الصف السفلي</div>
+    <div class="glass controls">
+      <div class="stake-head"><label for="stakeApple">قيمة الرهان</label><span id="hint-stakeApple" class="stake-hint"></span></div>
+      <div class="stakerow">
+        <input id="stakeApple" type="number" inputmode="decimal" min="10" max="50000" step="1" placeholder="الحد الأدنى 10 جنيه">
+        <div class="chips" data-target="stakeApple">
+          <button class="chip" data-v="10" type="button">10</button>
+          <button class="chip" data-v="50" type="button">50</button>
+          <button class="chip" data-v="100" type="button">100</button>
+          <button class="chip" data-v="half" type="button">½</button>
+          <button class="chip" data-v="max" type="button">الأقصى</button>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button id="appleStart" class="btn primary" type="button">جولة جديدة</button>
+        <button id="appleCash" class="btn success" type="button" disabled>سحب</button>
+      </div>
+      <button id="appleFreeSpin" class="free-btn" type="button">🎁 جولة مجانية (التفاحة)</button>
+    </div>
+  </section>
+
+  <!-- ===== Cups ===== -->
+  <section class="panel" id="panel-cups">
+    <div class="glass cupstage" id="cupStage">
+      <div class="cupfloor"></div>
+      <div id="cupSmoke" class="cup-smoke" aria-hidden="true"></div>
+      <div class="cupwrap off" data-id="0" role="button" tabindex="0" aria-label="الكوب 1"><div class="ball"></div><div class="cup"></div></div>
+      <div class="cupwrap off" data-id="1" role="button" tabindex="0" aria-label="الكوب 2"><div class="ball"></div><div class="cup"></div></div>
+      <div class="cupwrap off" data-id="2" role="button" tabindex="0" aria-label="الكوب 3"><div class="ball"></div><div class="cup"></div></div>
+    </div>
+    <div id="cupsStatus" class="status">ضع رهانك واضغط «تبديل الكوبايات»</div>
+    <div class="glass controls">
+      <div class="stake-head"><label for="stakeCups">قيمة الرهان</label><span id="hint-stakeCups" class="stake-hint"></span></div>
+      <div class="stakerow">
+        <input id="stakeCups" type="number" inputmode="decimal" min="10" max="50000" step="1" placeholder="الحد الأدنى 10 جنيه">
+        <div class="chips" data-target="stakeCups">
+          <button class="chip" data-v="10" type="button">10</button>
+          <button class="chip" data-v="50" type="button">50</button>
+          <button class="chip" data-v="100" type="button">100</button>
+          <button class="chip" data-v="half" type="button">½</button>
+          <button class="chip" data-v="max" type="button">الأقصى</button>
+        </div>
+      </div>
+      <div class="btnrow" style="grid-template-columns:1fr">
+        <button id="cupsShuffle" class="btn primary" type="button">تبديل الكوبايات</button>
+      </div>
+      <button id="cupsFreeSpin" class="free-btn" type="button">🎁 جولة مجانية (الكوبايات)</button>
+    </div>
+  </section>
+
+  <!-- ===== Stats & History ===== -->
+  <div class="section-title">
+    <h2>الإحصاءات</h2>
+    <button id="clearBtn" class="btn ghost sm" type="button">مسح السجل</button>
+  </div>
+  <div class="glass stats">
+    <div class="stat"><small>الجولات</small><b id="stRounds">0</b></div>
+    <div class="stat"><small>نسبة الفوز</small><b id="stWin">—</b></div>
+    <div class="stat"><small>العائد الفعلي</small><b id="stRtp">—</b></div>
+    <div class="stat"><small>إجمالي الرهانات</small><b id="stStaked">0</b></div>
+    <div class="stat"><small>إجمالي العائد</small><b id="stRet">0</b></div>
+    <div class="stat"><small>الصافي</small><b id="stNet">0</b></div>
+  </div>
+
+  <div class="section-title"><h2>آخر 5 جولات</h2></div>
+  <div class="glass"><ul class="hist" id="hist"></ul></div>
+</div>
+
+
+<!-- Account Selection Modal -->
+<div id="accModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="accModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <svg viewBox="0 0 64 64" width="48" height="48" style="border-radius:14px;flex:none" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#000"/>
+        <text x="32" y="40" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-weight="900" font-size="20" fill="#ff2d3f">مكسب</text>
+      </svg>
+      <div>
+        <h2 id="accModalTitle">اختر نوع الحساب</h2>
+        <p>حدد الحساب الذي تريد الدخول به</p>
+      </div>
+    </div>
+
+    <div class="auth-tabs" role="tablist">
+      <button id="tabLoginBtn" class="auth-tab active" type="button">تسجيل الدخول</button>
+      <button id="tabRegisterBtn" class="auth-tab" type="button">تسجيل حساب جديد</button>
+    </div>
+
+    <div id="loginBox" class="name-box">
+      <label for="loginEmailInput" style="font-size:13px;color:var(--muted)">البريد الإلكتروني أو ID الحساب</label>
+      <input id="loginEmailInput" type="text" maxlength="80" placeholder="example@mail.com أو 0654xxxxxx" autocomplete="email">
+      <div class="modal-actions">
+        <button id="confirmLoginBtn" class="btn primary" type="button">دخول بحسابي</button>
+      </div>
+      <div id="savedAccountsWrap" class="hidden">
+        <small style="color:var(--muted);display:block;margin-top:6px">الحسابات المحفوظة على هذا الجهاز:</small>
+        <div id="savedAccountsList" class="saved-acc-list"></div>
+      </div>
+    </div>
+
+    <div id="registerBox" class="name-box hidden">
+      <label for="regNameInput" style="font-size:13px;color:var(--muted)">الاسم</label>
+      <input id="regNameInput" type="text" maxlength="32" placeholder="مثال: أحمد" autocomplete="name">
+      <label for="regEmailInput" style="font-size:13px;color:var(--muted)">البريد الإلكتروني (ثابت لا يضيع بعد الـ Reload)</label>
+      <input id="regEmailInput" type="email" maxlength="80" placeholder="name@example.com" autocomplete="email">
+      <div class="modal-actions">
+        <button id="confirmRealBtn" class="btn primary" type="button">إنشاء الحساب والدخول</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Withdraw & Deposit Modal (Real Account Only) -->
+<div id="topUpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="topUpTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h2 id="topUpTitle">سحب وإيداع</h2>
+        <p>الحساب الحقيقي</p>
+      </div>
+    </div>
+    <div class="id-box" style="flex-direction:column;align-items:center;text-align:center;gap:12px;padding:18px">
+      <div style="font-size:15px;font-weight:700;color:var(--text);line-height:1.7">
+        للسحب والإيداع تواصل مع<br>
+        <a href="https://t.me/A_B_O_N_O_A_F" target="_blank" rel="noopener noreferrer" style="color:var(--green);direction:ltr;display:inline-block;word-break:break-all;text-decoration:underline;margin-top:4px">https://t.me/A_B_O_N_O_A_F</a><br>
+        على التليجرام
+      </div>
+      <a href="https://t.me/A_B_O_N_O_A_F" target="_blank" rel="noopener noreferrer" class="btn success" style="display:inline-flex;align-items:center;justify-content:center;width:100%;text-decoration:none">فتح التليجرام</a>
+    </div>
+    <div class="modal-actions">
+      <button id="closeTopUpBtn" class="btn ghost" type="button">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Account ID Modal -->
+<div id="idModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="idModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h2 id="idModalTitle">بيانات الحساب</h2>
+        <p id="idAccountType">حساب</p>
+      </div>
+    </div>
+    <div class="id-meta">
+      <div>الاسم: <strong id="idAccountName" style="color:var(--text)">—</strong></div>
+      <div>معرّف الحساب (ID) الثابت:</div>
+    </div>
+    <div class="id-box">
+      <strong id="idValue">—</strong>
+      <button id="copyIdBtn" class="btn ghost sm" type="button">نسخ ID</button>
+    </div>
+    <div class="modal-actions">
+      <button id="closeIdBtn" class="btn primary" type="button">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Ban Modal -->
+<div id="banModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-card" style="border-color:rgba(255,61,80,.6)">
+    <div class="modal-head"><div><h2 style="color:#ff7a88">تم حظر الحساب</h2><p id="banReason">الحساب الحقيقي موقوف بقرار الإدارة.</p></div></div>
+    <div class="modal-actions"><button id="banDemoBtn" class="btn ghost" type="button">العودة لحساب الديمو</button></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- helpers ---------- */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const rnd = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; };
+const rndInt = n => Math.floor(rnd() * n);
+const r2 = x => Math.round(x * 100) / 100;
+const fmt = x => r2(x).toLocaleString('en-US', { maximumFractionDigits: 2 });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- state (separate demo & real accounts) ---------- */
+const DEMO_START = 1000, KEY = 'makseb.accounts.v1';
+const SB_URL = 'https://wgjaenfsllbhlecojwyb.supabase.co';
+const SB_KEY = localStorage.getItem('makseb_sb_key') || 'sb_publishable_X8hRO_l3_Rhuul-cUQThSA_HTy6r0kq';
+const ADMIN_CMD_KEY = 'makseb.admin.commands.v1';
+const RETIRED_KEY = 'makseb.retired.real.ids.v1';
+const REAL_LOCK_KEY = 'makseb.real.session.lock.v1';
+const ACC_DIR_KEY = 'makseb.accounts.directory.v1';
+const FREE_SPIN_KEY = 'makseb.free.spins.v1';
+function readDir() {
+  try { return JSON.parse(localStorage.getItem(ACC_DIR_KEY) || '[]'); } catch { return []; }
+}
+function upsertDir(entry) {
+  const list = readDir().filter(x => x && (x.email !== entry.email || !entry.email) && x.id !== entry.id);
+  list.unshift(entry);
+  try { localStorage.setItem(ACC_DIR_KEY, JSON.stringify(list.slice(0, 20))); } catch {}
+}
+let freeSpinUsed = (() => { try { return JSON.parse(localStorage.getItem(FREE_SPIN_KEY) || '{}'); } catch { return {}; } })();
+const saveFreeSpin = () => { try { localStorage.setItem(FREE_SPIN_KEY, JSON.stringify(freeSpinUsed)); } catch {} };
+const REAL_POOL_SIZE = 100000;
+const REAL_POOL_PREFIX = '0654';
+const REAL_POOL_CURSOR_KEY = 'makseb.real.pool.cursor.v1';
+let retiredRealIds = new Set((() => { try { return JSON.parse(localStorage.getItem(RETIRED_KEY) || '[]'); } catch { return []; } })());
+const saveRetiredIds = () => { try { localStorage.setItem(RETIRED_KEY, JSON.stringify([...retiredRealIds])); } catch {} };
+function readRealLock() {
+  try { return JSON.parse(localStorage.getItem(REAL_LOCK_KEY) || 'null'); } catch { return null; }
+}
+function writeRealLock(lock) {
+  try {
+    if (lock) localStorage.setItem(REAL_LOCK_KEY, JSON.stringify(lock));
+    else localStorage.removeItem(REAL_LOCK_KEY);
+  } catch {}
+}
+function formatPoolId(idx) {
+  const n = ((idx % REAL_POOL_SIZE) + REAL_POOL_SIZE) % REAL_POOL_SIZE;
+  return REAL_POOL_PREFIX + String(n).padStart(6, '0');
+}
+function allocateRealPoolId() {
+  let cursor = 0;
+  try { cursor = parseInt(localStorage.getItem(REAL_POOL_CURSOR_KEY) || '0', 10) || 0; } catch {}
+  const startOffset = rndInt(REAL_POOL_SIZE);
+  for (let i = 0; i < REAL_POOL_SIZE; i++) {
+    const candidate = formatPoolId((cursor + startOffset + i) % REAL_POOL_SIZE);
+    if (!retiredRealIds.has(candidate)) {
+      try { localStorage.setItem(REAL_POOL_CURSOR_KEY, String((cursor + i + 1) % REAL_POOL_SIZE)); } catch {}
+      return candidate;
+    }
+  }
+  return '0654' + String(Date.now()).slice(-6);
+}
+
+async function sbRpc(fn, body) {
+  const res = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY },
+    body: JSON.stringify(body)
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || 'خطأ في الاتصال بقاعدة البيانات');
+  return data;
+}
+
+async function syncRetiredFromCloud() {
+  try {
+    const res = await fetch(`${SB_URL}/rest/v1/retired_real_ids?select=player_id&limit=5000`, {
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+    });
+    const rows = await res.json();
+    if (Array.isArray(rows)) {
+      rows.forEach(r => { if (r && r.player_id) retiredRealIds.add(String(r.player_id)); });
+      saveRetiredIds();
+    }
+  } catch {}
+}
+
+async function syncRealFromCloud() {
+  await syncRetiredFromCloud();
+  if (DB.active !== 'real' || !DB.real.id) return;
+  try {
+    const res = await fetch(`${SB_URL}/rest/v1/profiles?player_id=eq.${encodeURIComponent(DB.real.id)}&select=balance,is_banned,is_retired,display_name`, {
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+    });
+    const rows = await res.json();
+    if (Array.isArray(rows) && rows.length) {
+      const p = rows[0];
+      const prev = DB.real.balance;
+      DB.real.balance = Number(p.balance || 0);
+      DB.real.banned = !!p.is_banned;
+      if (p.display_name) DB.realName = String(p.display_name);
+      if (p.is_retired) retiredRealIds.add(String(DB.real.id));
+      save(); saveRetiredIds();
+      renderBalance(DB.real.balance > prev ? 'up' : DB.real.balance < prev ? 'down' : null);
+      syncBanModal();
+    }
+  } catch {}
+}
+
+function syncBanModal() {
+  const bm = $('#banModal');
+  if (!bm) return;
+  const banned = DB.active === 'real' && !!DB.real.banned;
+  bm.classList.toggle('hidden', !banned);
+}
+function hashNameToId(name) {
+  const clean = String(name || '').trim().toLowerCase();
+  let h1 = 2166136261 >>> 0;
+  let h2 = 1315423911 >>> 0;
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean.charCodeAt(i);
+    h1 ^= ch;
+    h1 = Math.imul(h1, 16777619) >>> 0;
+    h2 = ((h2 << 5) + h2 + ch) >>> 0;
+  }
+  const num = ((h1 % 900000000) + 100000000);
+  const tail = (h2 % 90) + 10;
+  return '01' + String(num).slice(0, 7) + String(tail).slice(0, 2);
+}
+function genDemoId() {
+  const n = Math.floor(100000000 + rnd() * 900000000);
+  return '90' + String(n);
+}
+const makeAccount = (bal, id = '') => ({
+  id: id || genDemoId(),
+  balance: bal,
+  stats: { rounds: 0, wins: 0, staked: 0, returned: 0 },
+  history: []
+});
+
+let DB = {
+  active: null, // 'real'
+  realName: '',
+  realEmail: '',
+  demo: makeAccount(DEMO_START, genDemoId()),
+  real: makeAccount(0, '')
+};
+
+try {
+  const raw = JSON.parse(localStorage.getItem(KEY));
+  if (raw && raw.demo && raw.real) {
+    DB = {
+      active: raw.active === 'demo' || raw.active === 'real' ? raw.active : null,
+      realName: typeof raw.realName === 'string' ? raw.realName : '',
+      realEmail: typeof raw.realEmail === 'string' ? raw.realEmail : '',
+      demo: { ...makeAccount(DEMO_START, raw.demo && raw.demo.id ? raw.demo.id : genDemoId()), ...raw.demo, stats: { ...makeAccount(DEMO_START).stats, ...(raw.demo.stats || {}) }, history: Array.isArray(raw.demo.history) ? raw.demo.history : [] },
+      real: { ...makeAccount(0, raw.real && raw.real.id ? raw.real.id : (raw.realName ? hashNameToId(raw.realName) : '')), ...raw.real, stats: { ...makeAccount(0).stats, ...(raw.real.stats || {}) }, history: Array.isArray(raw.real.history) ? raw.real.history : [] }
+    };
+  }
+} catch (e) {}
+
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} };
+const curAcc = () => (DB.active === 'real' ? DB.real : DB.demo);
+
+const balEl = $('#balance');
+function renderBalance(flash) {
+  const acc = curAcc();
+  balEl.textContent = fmt(acc.balance);
+  balEl.classList.remove('up', 'down');
+  if (flash) { void balEl.offsetWidth; balEl.classList.add(flash); }
+}
+
+function renderAccountChrome() {
+  const isReal = DB.active === 'real';
+  $('#accTitle').textContent = isReal ? (DB.realName || 'حساب حقيقي') : 'حساب ديمو';
+  const badge = $('#accBadge');
+  badge.textContent = isReal ? 'حقيقي' : 'تجريبي';
+  badge.className = 'acc-badge ' + (isReal ? 'real' : 'demo');
+  $('#balLabel').textContent = isReal ? 'رصيد الحساب الحقيقي' : 'الرصيد التجريبي';
+  $('#topUpBtn').classList.toggle('hidden', !isReal);
+  if ($('#exitRealBtn')) $('#exitRealBtn').classList.toggle('hidden', !isReal);
+  renderBalance(null);
+  renderHistory();
+  renderStats();
+}
+
+let toastT;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400);
+}
+function say(id, msg, cls) {
+  const e = $('#' + id);
+  const cd = e.querySelector('#planeCd');
+  e.className = 'status ' + (cls || '');
+  if (cd) {
+    e.innerHTML = '<span>' + msg + '</span>';
+    e.appendChild(cd);
+  } else {
+    e.textContent = msg;
+  }
+}
+
+const MIN_STAKE = 10, MAX_STAKE = 50000;
+function validateStakeInput(id) {
+  const inp = $('#' + id);
+  const hint = $('#hint-' + id);
+  if (!inp || !hint) return null;
+  const raw = inp.value.trim();
+  if (raw === '') {
+    hint.textContent = '';
+    hint.className = 'stake-hint';
+    return null;
+  }
+  const v = parseFloat(raw);
+  if (!isFinite(v)) {
+    hint.textContent = '';
+    hint.className = 'stake-hint';
+    return null;
+  }
+  if (v > MAX_STAKE) {
+    hint.textContent = 'الحد الأقصى 50 ألف';
+    hint.className = 'stake-hint err';
+    return null;
+  }
+  if (v < MIN_STAKE) {
+    hint.textContent = 'الحد الأدنى 10 جنيه';
+    hint.className = 'stake-hint err';
+    return null;
+  }
+  hint.textContent = '';
+  hint.className = 'stake-hint';
+  return r2(v);
+}
+
+function takeStake(id) {
+  const acc = curAcc();
+  const inp = $('#' + id);
+  const raw = inp.value.trim();
+  const v = parseFloat(raw);
+  if (raw === '' || !isFinite(v) || v < MIN_STAKE) {
+    validateStakeInput(id);
+    toast('الحد الأدنى للرهان 10 جنيه');
+    return null;
+  }
+  if (v > MAX_STAKE) {
+    validateStakeInput(id);
+    toast('الحد الأقصى للرهان 50 ألف');
+    return null;
+  }
+  if (v > acc.balance) {
+    toast(DB.active === 'real'
+      ? 'رصيدك غير كافٍ — اضغط «سحب وإيداع» للتواصل على التليجرام'
+      : 'انتهى الرصيد التجريبي — اضغط «إعادة ضبط الرصيد»');
+    return null;
+  }
+  acc.balance = r2(acc.balance - v); renderBalance('down'); save();
+  return r2(v);
+}
+
+['stakePlane', 'stakeApple', 'stakeCups'].forEach(id => {
+  const el = $('#' + id);
+  if (el) el.addEventListener('input', () => validateStakeInput(id));
+});
+
+function record(game, stake, payout, detail) {
+  const acc = curAcc();
+  payout = r2(payout);
+  const net = r2(payout - stake);
+  if (payout > 0) { acc.balance = r2(acc.balance + payout); renderBalance(net > 0 ? 'up' : null); }
+  const st = acc.stats;
+  st.rounds++; if (net > 0) st.wins++;
+  st.staked = r2(st.staked + stake); st.returned = r2(st.returned + payout);
+  acc.history.unshift({ game, net, detail });
+  acc.history = acc.history.slice(0, 5);
+  save(); renderHistory(); renderStats();
+}
+
+function renderHistory() {
+  const acc = curAcc();
+  const ul = $('#hist');
+  if (!acc.history.length) { ul.innerHTML = '<li class="empty">لا توجد جولات بعد — جرّب إحدى الألعاب</li>'; return; }
+  ul.innerHTML = acc.history.map(h => {
+    const cls = h.net > 0 ? 'win' : h.net < 0 ? 'loss' : '';
+    const lbl = h.net > 0 ? 'ربح' : h.net < 0 ? 'خسارة' : 'تعادل';
+    const sign = h.net > 0 ? '+' : '';
+    return `<li class="${cls}"><span class="dot"></span><span><span class="g">${h.game} · ${lbl}</span><br><span class="d">${h.detail}</span></span><span class="amt">${sign}${fmt(h.net)}</span></li>`;
+  }).join('');
+}
+
+function renderStats() {
+  const s = curAcc().stats;
+  $('#stRounds').textContent = s.rounds;
+  $('#stWin').textContent = s.rounds ? Math.round(s.wins / s.rounds * 100) + '%' : '—';
+  $('#stRtp').textContent = s.staked ? (s.returned / s.staked * 100).toFixed(0) + '%' : '—';
+  $('#stStaked').textContent = fmt(s.staked);
+  $('#stRet').textContent = fmt(s.returned);
+  const net = r2(s.returned - s.staked), el = $('#stNet');
+  el.textContent = (net > 0 ? '+' : '') + fmt(net);
+  el.className = net > 0 ? 'pos' : net < 0 ? 'neg' : '';
+}
+
+/* ---------- tabs / chips / reset ---------- */
+$$('.tab').forEach(b => b.addEventListener('click', () => {
+  $$('.tab').forEach(x => { const on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-selected', on); });
+  $$('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + b.dataset.tab));
+  if (b.dataset.tab === 'plane' && plane.phase !== 'running' && !roundTimer) startCountdown();
+resizePlane();
+}));
+
+document.addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (!c) return;
+  const inp = $('#' + c.parentElement.dataset.target); if (inp.disabled) return;
+  const v = c.dataset.v;
+  inp.value = v === 'max' ? Math.min(MAX_STAKE, Math.max(MIN_STAKE, Math.floor(curAcc().balance)))
+            : v === 'half' ? Math.max(1, Math.floor(curAcc().balance / 2)) : v;
+});
+
+const busy = () => plane.phase === 'running' || apple.phase === 'playing' || ['shuffling', 'pick', 'revealing'].includes(cups.phase);
+
+$('#resetBtn').addEventListener('click', () => {
+  if (busy()) { toast('أنهِ الجولة الحالية أولًا'); return; }
+  const isReal = DB.active === 'real';
+  curAcc().balance = isReal ? 0 : DEMO_START;
+  renderBalance(isReal ? null : 'up'); save();
+  toast(isReal ? 'تم تصفير رصيد الحساب الحقيقي' : 'تمت إعادة الرصيد التجريبي إلى 1,000 نقطة');
+});
+$('#clearBtn').addEventListener('click', () => {
+  const acc = curAcc();
+  acc.history = []; acc.stats = { rounds: 0, wins: 0, staked: 0, returned: 0 };
+  save(); renderHistory(); renderStats(); toast('تم مسح السجل والإحصاءات');
+});
+
+/* Account modal & Real top-up */
+function renderSavedAccounts() {
+  const list = readDir();
+  const wrap = $('#savedAccountsWrap');
+  const ul = $('#savedAccountsList');
+  if (!wrap || !ul) return;
+  if (!list.length) { wrap.classList.add('hidden'); return; }
+  wrap.classList.remove('hidden');
+  ul.innerHTML = list.map((a, i) => `<button type="button" class="saved-acc-item" data-idx="${i}">
+    <span><strong>${a.name || 'حساب'}</strong><small>${a.email || ''} · ID: ${a.id}</small></span>
+    <span class="btn ghost sm">دخول</span>
+  </button>`).join('');
+  ul.querySelectorAll('.saved-acc-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = list[+btn.dataset.idx];
+      if (!item) return;
+      DB.active = 'real';
+      DB.realName = item.name || 'حساب';
+      DB.realEmail = item.email || '';
+      DB.real.id = item.id;
+      DB.real.balance = Number(item.balance || 0);
+      writeRealLock({ id: item.id, name: DB.realName, email: DB.realEmail, lockedAt: Date.now() });
+      save();
+      $('#accModal').classList.add('hidden');
+      renderAccountChrome();
+      syncRealFromCloud();
+      toast('مرحبًا ' + DB.realName);
+    });
+  });
+}
+function setAuthTab(mode) {
+  const isLogin = mode === 'login';
+  $('#tabLoginBtn').classList.toggle('active', isLogin);
+  $('#tabRegisterBtn').classList.toggle('active', !isLogin);
+  $('#loginBox').classList.toggle('hidden', !isLogin);
+  $('#registerBox').classList.toggle('hidden', isLogin);
+  renderSavedAccounts();
+}
+const openAccModal = (mode = 'login') => {
+  setAuthTab(mode);
+  $('#loginEmailInput').value = DB.realEmail || '';
+  $('#regNameInput').value = DB.realName || '';
+  $('#regEmailInput').value = DB.realEmail || '';
+  $('#accModal').classList.remove('hidden');
+};
+$('#tabLoginBtn').addEventListener('click', () => setAuthTab('login'));
+$('#tabRegisterBtn').addEventListener('click', () => setAuthTab('register'));
+$('#switchAccBtn').addEventListener('click', () => {
+  if (busy()) { toast('أنهِ الجولة الحالية أولًا'); return; }
+  openAccModal('login');
+});
+$('#confirmLoginBtn').addEventListener('click', () => {
+  const q = $('#loginEmailInput').value.trim().toLowerCase();
+  if (!q) { toast('اكتب البريد الإلكتروني أو ID الحساب'); $('#loginEmailInput').focus(); return; }
+  const found = readDir().find(x => (x.email && x.email.toLowerCase() === q) || String(x.id) === q);
+  if (!found) {
+    toast('الحساب غير موجود على هذا الجهاز — اختر «تسجيل حساب جديد»');
+    return;
+  }
+  DB.active = 'real';
+  DB.realName = found.name || 'حساب';
+  DB.realEmail = found.email || '';
+  DB.real.id = found.id;
+  DB.real.balance = Number(found.balance || 0);
+  writeRealLock({ id: found.id, name: DB.realName, email: DB.realEmail, lockedAt: Date.now() });
+  save();
+  $('#accModal').classList.add('hidden');
+  renderAccountChrome();
+  syncRealFromCloud();
+  toast('تم تسجيل الدخول بحساب ' + DB.realName);
+});
+$('#confirmRealBtn').addEventListener('click', async () => {
+  const name = $('#regNameInput').value.trim();
+  const email = $('#regEmailInput').value.trim().toLowerCase();
+  if (!name) { toast('اكتب الاسم أولًا'); $('#regNameInput').focus(); return; }
+  if (!email || !email.includes('@')) { toast('اكتب بريدًا إلكترونيًا صحيحًا'); $('#regEmailInput').focus(); return; }
+  const existing = readDir().find(x => x.email && x.email.toLowerCase() === email);
+  let assignedId = existing ? existing.id : allocateRealPoolId();
+  let cloudBalance = existing ? Number(existing.balance || 0) : 0;
+  let cloudBanned = false;
+  if (!existing) {
+    for (let attempt = 0; attempt < 25; attempt++) {
+      try {
+        const p = await sbRpc('register_or_load_player', { p_player_id: assignedId, p_display_name: name, p_account_type: 'real' });
+        if (p && p.is_retired) {
+          retiredRealIds.add(assignedId);
+          saveRetiredIds();
+          assignedId = allocateRealPoolId();
+          continue;
+        }
+        cloudBalance = Number((p && p.balance) ?? 0);
+        cloudBanned = !!(p && p.is_banned);
+        break;
+      } catch (e) {
+        cloudBalance = 0;
+        break;
+      }
+    }
+  }
+  retiredRealIds.add(assignedId);
+  saveRetiredIds();
+  DB.realName = name;
+  DB.realEmail = email;
+  DB.real.id = assignedId;
+  DB.real.balance = cloudBalance;
+  DB.real.banned = cloudBanned;
+  DB.active = 'real';
+  writeRealLock({ id: assignedId, name, email, lockedAt: Date.now() });
+  upsertDir({ id: assignedId, name, email, balance: cloudBalance });
+  save();
+  $('#accModal').classList.add('hidden');
+  renderAccountChrome();
+  syncBanModal();
+  toast('مرحبًا ' + name + ' · ID: ' + assignedId);
+});
+
+$('#topUpBtn').addEventListener('click', () => {
+  if (DB.active !== 'real') return;
+  $('#topUpModal').classList.remove('hidden');
+});
+$('#closeTopUpBtn').addEventListener('click', () => $('#topUpModal').classList.add('hidden'));
+$$('.dep-chip').forEach(btn => btn.addEventListener('click', () => {
+  const cur = parseFloat($('#topUpInput').value) || 0;
+  $('#topUpInput').value = cur + Number(btn.dataset.add);
+}));
+
+
+/* Account ID Modal */
+$('#accInfoBtn').addEventListener('click', () => {
+  const isReal = DB.active === 'real';
+  const acc = curAcc();
+  if (!acc.id) acc.id = isReal ? allocateRealPoolId() : genDemoId();
+  save();
+  $('#idAccountType').textContent = isReal ? 'حساب حقيقي' : 'حساب ديمو';
+  $('#idAccountName').textContent = isReal ? (DB.realName || 'حساب حقيقي') : 'حساب ديمو';
+  $('#idValue').textContent = acc.id;
+  $('#idModal').classList.remove('hidden');
+});
+$('#closeIdBtn').addEventListener('click', () => $('#idModal').classList.add('hidden'));
+$('#copyIdBtn').addEventListener('click', async () => {
+  const val = $('#idValue').textContent;
+  try {
+    await navigator.clipboard.writeText(val);
+    toast('تم نسخ ID الحساب');
+  } catch (e) {
+    toast('ID: ' + val);
+  }
+});
+
+/* =====================================================
+   1) PLANE
+   ===================================================== */
+const cv = $('#planeCanvas'), cx = cv.getContext('2d');
+const plane = { phase: 'idle', stake: 0, crash: 1, m: 1, s: 0, last: 0, raf: 0, cashed: false, cashM: 0, pts: [] };
+let W = 0, H = 0;
+
+function resizePlane() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const r = cv.getBoundingClientRect(); if (!r.width) return;
+  W = r.width; H = r.height;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawPlane();
+}
+window.addEventListener('resize', resizePlane);
+
+/* crash point: P(crash >= x) = 0.96 / x  (4% house edge) */
+function genCrash() {
+  const r = rnd();
+  if (r < 0.65) {
+    return r2(1 + rnd() * 0.45);
+  }
+  const t = (r - 0.65) / 0.35;
+  return Math.min(Math.max(r2(1.5 + Math.pow(t, 2.2) * 18), 1.5), 500);
+}
+
+function drawPlaneShape() {
+  const t = performance.now() * 0.045;
+  const propH = 10 + Math.abs(Math.sin(t)) * 15;
+
+  // Motion streak behind tail
+  const trail = cx.createLinearGradient(-48, 0, -14, 0);
+  trail.addColorStop(0, 'rgba(255, 183, 50, 0)');
+  trail.addColorStop(1, 'rgba(255, 204, 77, 0.75)');
+  cx.strokeStyle = trail;
+  cx.lineWidth = 4;
+  cx.beginPath();
+  cx.moveTo(-48, 1);
+  cx.lineTo(-16, 1);
+  cx.stroke();
+
+  // Spinning front propeller
+  cx.save();
+  cx.strokeStyle = 'rgba(255, 236, 165, 0.92)';
+  cx.lineWidth = 2.6;
+  cx.beginPath();
+  cx.moveTo(27, -propH);
+  cx.lineTo(27, propH);
+  cx.stroke();
+  cx.restore();
+
+  // Golden/amber body
+  const bodyGrad = cx.createLinearGradient(-26, -15, 26, 15);
+  bodyGrad.addColorStop(0, '#b5650c');
+  bodyGrad.addColorStop(0.5, '#ffbe2e');
+  bodyGrad.addColorStop(1, '#fff0a6');
+
+  cx.beginPath();
+  cx.moveTo(26, 0);
+  cx.quadraticCurveTo(14, -8, -5, -7);
+  cx.lineTo(-24, -13);
+  cx.lineTo(-20, -4);
+  cx.lineTo(-26, 1);
+  cx.lineTo(-19, 7);
+  cx.lineTo(-5, 7);
+  cx.quadraticCurveTo(14, 8, 26, 0);
+  cx.closePath();
+  cx.fillStyle = bodyGrad;
+  cx.shadowColor = 'rgba(255, 190, 46, 0.85)';
+  cx.shadowBlur = 18;
+  cx.fill();
+  cx.shadowBlur = 0;
+  cx.lineWidth = 1.3;
+  cx.strokeStyle = '#5c2f04';
+  cx.stroke();
+
+  // Upper wing
+  cx.beginPath();
+  cx.moveTo(8, -2);
+  cx.lineTo(-8, -20);
+  cx.lineTo(-16, -18);
+  cx.lineTo(-5, 1);
+  cx.closePath();
+  cx.fillStyle = '#f7a81b';
+  cx.fill();
+  cx.stroke();
+
+  // Cockpit canopy
+  cx.fillStyle = '#111622';
+  cx.beginPath();
+  cx.ellipse(6, -3, 5, 2.4, -0.15, 0, Math.PI * 2);
+  cx.fill();
+}
+
+function drawPlane() {
+  if (!W) return;
+  cx.clearRect(0, 0, W, H);
+  const padL = 42, padR = 20, padT = 18, padB = 18, iw = W - padL - padR, ih = H - padT - padB;
+  const xmax = Math.max(6, plane.s * 1.1), ymax = Math.max(2, plane.m * 1.2);
+  const X = s => padL + s / xmax * iw, Y = m => padT + ih - (m - 1) / (ymax - 1) * ih;
+
+  const step = ymax <= 3 ? .5 : ymax <= 7 ? 1 : ymax <= 16 ? 2 : ymax <= 40 ? 5 : ymax <= 100 ? 10 : 50;
+  const marks = [1];
+  for (let v = step; v <= ymax; v += step) if (v > 1.0001) marks.push(v);
+  cx.font = '11px system-ui,sans-serif'; cx.textAlign = 'right'; cx.textBaseline = 'middle'; cx.lineWidth = 1;
+  marks.forEach(v => {
+    const y = Y(v);
+    cx.strokeStyle = 'rgba(255,255,255,.06)';
+    cx.beginPath(); cx.moveTo(padL, y); cx.lineTo(W - padR, y); cx.stroke();
+    cx.fillStyle = 'rgba(255,255,255,.4)';
+    cx.fillText((Number.isInteger(v) ? v : v.toFixed(1)) + '×', padL - 7, y);
+  });
+
+  const crashed = plane.phase === 'crashed';
+  const col = crashed ? '#ff3d50' : '#ffb732';
+  const pts = plane.pts;
+  if (pts.length > 1) {
+    cx.beginPath();
+    pts.forEach(([s, m], i) => i ? cx.lineTo(X(s), Y(m)) : cx.moveTo(X(s), Y(m)));
+    cx.strokeStyle = col; cx.lineWidth = 3.5; cx.lineJoin = 'round'; cx.shadowColor = col; cx.shadowBlur = 14; cx.stroke();
+    cx.shadowBlur = 0;
+    const last = pts[pts.length - 1];
+    cx.lineTo(X(last[0]), Y(1)); cx.lineTo(X(0), Y(1)); cx.closePath();
+    const g = cx.createLinearGradient(0, padT, 0, padT + ih);
+    g.addColorStop(0, crashed ? 'rgba(255,61,80,.28)' : 'rgba(255,183,50,.28)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    cx.fillStyle = g; cx.fill();
+  }
+
+  const lp = pts.length ? pts[pts.length - 1] : [0, 1];
+  const px = X(lp[0]), py = Y(lp[1]);
+  let ang = -0.35;
+  if (pts.length > 1) {
+    const p0 = pts[Math.max(0, pts.length - 8)];
+    ang = Math.atan2(Y(lp[1]) - Y(p0[1]), X(lp[0]) - X(p0[0]));
+  }
+  if (crashed && !(plane.cashed && false)) {
+    const g = cx.createRadialGradient(px, py, 2, px, py, 34);
+    g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(.35, 'rgba(255,61,80,.85)'); g.addColorStop(1, 'rgba(255,61,80,0)');
+    cx.fillStyle = g; cx.beginPath(); cx.arc(px, py, 34, 0, 7); cx.fill();
+  } else {
+    cx.save(); cx.translate(px, py); cx.rotate(ang); cx.scale(1.15, 1.15); drawPlaneShape(); cx.restore();
+  }
+}
+
+function planeUI() {
+  const run = plane.phase === 'running';
+  $('#planeStart').disabled = run;
+  $('#stakePlane').disabled = run;
+  $('#planeCash').disabled = !(run && !plane.cashed);
+  $('#planeCash').textContent = (run && !plane.cashed)
+    ? `سحب · ${fmt(plane.stake * Math.floor(plane.m * 100) / 100)}` : 'سحب';
+}
+function setMult(cls) {
+  const el = $('#planeMult');
+  el.textContent = plane.m.toFixed(2) + '×';
+  if (cls !== undefined) el.className = 'bigmult ' + cls;
+}
+
+function tick(now) {
+  if (plane.phase !== 'running') return;
+  const dt = Math.min(0.05, (now - plane.last) / 1000); plane.last = now;
+  plane.s += dt;
+  const m = Math.exp(0.14 * plane.s);
+  if (m >= plane.crash) {
+    plane.m = plane.crash; plane.pts.push([plane.s, plane.m]); endPlane(); return;
+  }
+  plane.m = m; plane.pts.push([plane.s, m]);
+  setMult(); stepFakeBots(plane.m);
+  if (!plane.cashed) planeUI();
+  drawPlane();
+  plane.raf = requestAnimationFrame(tick);
+}
+
+function endPlane() {
+  plane.phase = 'crashed'; cancelAnimationFrame(plane.raf);
+  const c = plane.crash.toFixed(2);
+  if (plane.stake > 0) {
+    if (!plane.cashed) {
+      record('الطيارة', plane.stake, 0, `تحطمت عند ${c}×`);
+      say('planeStatus', `💥 تحطمت الطيارة عند ${c}× — خسرت ${fmt(plane.stake)} نقطة`, 'loss');
+    } else {
+      say('planeStatus', `✅ سحبت عند ${plane.cashM.toFixed(2)}× — وتحطمت الطيارة لاحقًا عند ${c}×`, 'win');
+    }
+  } else {
+    say('planeStatus', `💥 تحطمت الطيارة عند ${c}×`, 'loss');
+  }
+  setMult('crash'); planeUI(); drawPlane(); finishFakeBotsOnCrash(); startCountdown();
+}
+
+$('#planeStart').addEventListener('click', () => {
+  if (plane.phase === 'running') return;
+
+  // لو العداد لسه شغال، سجّل الرهان وخليه مستني الإقلاع التلقائي
+  if (roundTimer && roundLeft > 0) {
+    const raw = $('#stakePlane').value.trim();
+    const v = parseFloat(raw);
+    if (raw === '' || !isFinite(v) || v < MIN_STAKE) {
+      validateStakeInput('stakePlane');
+      toast('الحد الأدنى للرهان 10 جنيه');
+      return;
+    }
+    if (v > MAX_STAKE) {
+      validateStakeInput('stakePlane');
+      toast('الحد الأقصى للرهان 50 ألف');
+      return;
+    }
+    if (v > curAcc().balance) {
+      toast(DB.active === 'real'
+        ? 'رصيدك غير كافٍ — اضغط «سحب وإيداع» للتواصل على التليجرام'
+        : 'انتهى الرصيد التجريبي — اضغط «إعادة ضبط الرصيد»');
+      return;
+    }
+    $('#planeStart').disabled = true;
+    $('#stakePlane').disabled = true;
+    say('planeStatus', `⏳ تم تسجيل رهانك (${fmt(v)} EGP) — الطيارة هتقلع بعد انتهاء العداد`, '');
+    return;
+  }
+
+  // لو العداد خلصان أصلًا، ابدأ الجولة فورًا
+  startPlaneRound(false);
+});
+
+$('#planeCash').addEventListener('click', () => {
+  if (plane.phase !== 'running' || plane.cashed) return;
+  plane.cashed = true;
+  plane.cashM = Math.floor(plane.m * 100) / 100;
+  const payout = r2(plane.stake * plane.cashM);
+  if (plane.stake > 0) record('الطيارة', plane.stake, payout, `سحب عند ${plane.cashM.toFixed(2)}×`);
+  say('planeStatus', `💰 سحبت عند ${plane.cashM.toFixed(2)}× (+${fmt(payout - plane.stake)}) — لنرَ متى كانت ستتحطم…`, 'win');
+  setMult('cashed'); planeUI(); renderFakeIds(plane.cashM);
+});
+
+/* =====================================================
+   2) APPLE GRID  (5 rows x 4 cols, 1 trap per row)
+   ===================================================== */
+const ROWS = 10, COLS = 5;
+const AM = [1, 1.28, 1.92, 3.20, 5.80, 11.50, 24.00, 52.00, 115.00, 230.00, 350.00];
+const apple = { phase: 'idle', stake: 0, traps: [], row: 0, picked: [] };
+
+const APPLE_SVG = {
+  whole: `<svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M18 9c-1.2-2.6-3.4-4-6-4" stroke="#5e3a1c" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="6" rx="4.5" ry="2.4" transform="rotate(-20 22 6)" fill="#4f9664"/><path d="M18 10.5c-3.8-2.2-9.5-1.2-10.5 6.2-.8 5.8 2.6 12.6 6.8 14.2 1.8.7 2.8.1 3.7-.3.9.4 1.9 1 3.7.3 4.2-1.6 7.6-8.4 6.8-14.2-1-7.4-6.7-8.4-10.5-6.2z" fill="#c94b4f" stroke="#241314" stroke-width="1.2"/><ellipse cx="13.5" cy="16.5" rx="1.9" ry="3.2" transform="rotate(-18 13.5 16.5)" fill="rgba(255,255,255,.22)"/></svg>`,
+  bitten: `<svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M18 9c-1.2-2.6-3.4-4-6-4" stroke="#543822" stroke-width="2.3" fill="none" stroke-linecap="round"/><path d="M18 10.5c-3.8-2.2-9.5-1.2-10.5 6.2-.8 5.8 2.6 12.6 6.8 14.2 1.8.7 2.8.1 3.7-.3.9.4 1.9 1 3.7.3 3.1-1.2 5.6-5.2 6.5-9.7-2.6.4-4.7-1.1-4.7-3.6 0-2.5 2.1-4 4.7-3.6-.8-2.2-2.5-3.4-4.4-3.6z" fill="#8f3b40" stroke="#241314" stroke-width="1.2"/><circle cx="25.5" cy="16.5" r="2.4" fill="#d8c7ab"/><circle cx="23.2" cy="19.5" r="1.2" fill="#3d2314"/><circle cx="24.6" cy="21.2" r="1.2" fill="#3d2314"/></svg>`
+};
+
+function buildApple() {
+  const g = $('#appleGrid'); g.innerHTML = '';
+  for (let r = ROWS - 1; r >= 0; r--) {
+    const row = document.createElement('div'); row.className = 'arow'; row.dataset.r = r;
+    const lab = document.createElement('span'); lab.className = 'alab'; lab.textContent = AM[r + 1].toFixed(2) + '×';
+    row.appendChild(lab);
+    for (let c = 0; c < COLS; c++) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'tile'; b.dataset.r = r; b.dataset.c = c; b.disabled = true; b.textContent = '?';
+      b.setAttribute('aria-label', `الصف ${r + 1} المربع ${c + 1}`);
+      row.appendChild(b);
+    }
+    g.appendChild(row);
+  }
+  g.classList.remove('over');
+}
+
+function updateApple() {
+  const playing = apple.phase === 'playing';
+  $$('.arow').forEach(row => {
+    const r = +row.dataset.r;
+    row.classList.toggle('active', playing && r === apple.row);
+    row.classList.toggle('done', r < apple.row);
+    $$('.tile', row).forEach(t => {
+      const c = +t.dataset.c;
+      t.disabled = !(playing && r === apple.row);
+      if (apple.picked[r] === c && r < apple.row) { t.className = 'tile safe'; t.innerHTML = APPLE_SVG.whole; }
+    });
+  });
+  $('#appleStart').disabled = playing; $('#stakeApple').disabled = playing;
+  $('#appleCash').disabled = !(playing && apple.row >= 1);
+  $('#appleCash').textContent = (playing && apple.row >= 1) ? `سحب · ${fmt(apple.stake * AM[apple.row])}` : 'سحب';
+  if (playing) {
+    const cur = apple.row ? AM[apple.row].toFixed(2) + '×' : '—';
+    say('appleStatus', `الصف ${apple.row + 1} من ${ROWS} — المضاعف الحالي ${cur} | القادم ${AM[apple.row + 1].toFixed(2)}×`, '');
+  }
+}
+
+function endApple(kind) {
+  apple.phase = 'over';
+  const g = $('#appleGrid'); g.classList.add('over');
+  $$('.tile').forEach(t => {
+    const r = +t.dataset.r, c = +t.dataset.c; t.disabled = true;
+    const isTrap = apple.traps[r] === c, picked = apple.picked[r] === c;
+    if (isTrap) { t.className = 'tile trap' + (picked ? ' boom' : ''); t.innerHTML = APPLE_SVG.bitten; }
+    else if (picked) { t.className = 'tile safe'; t.innerHTML = APPLE_SVG.whole; }
+    else { t.className = 'tile ghost'; t.textContent = '•'; }
+  });
+  let payout = 0, detail;
+  if (kind === 'trap') {
+    detail = `فخ في الصف ${apple.row + 1}`;
+    say('appleStatus', `🐛 وقعت في فخ في الصف ${apple.row + 1} — خسرت ${fmt(apple.stake)} نقطة. `, 'loss');
+  } else {
+    const idx = kind === 'top' ? ROWS : apple.row;
+    payout = r2(apple.stake * AM[idx]);
+    detail = `${idx} صفوف · ${AM[idx].toFixed(2)}×`;
+    say('appleStatus', kind === 'top'
+      ? `🏆 وصلت إلى القمة! ${AM[ROWS].toFixed(2)}× (+${fmt(payout - apple.stake)})`
+      : `💰 سحبت عند ${AM[idx].toFixed(2)}× (+${fmt(payout - apple.stake)})`, 'win');
+  }
+  record('التفاحة', apple.stake, payout, detail);
+  $('#appleStart').disabled = false; $('#stakeApple').disabled = false;
+  $('#appleCash').disabled = true; $('#appleCash').textContent = 'سحب';
+  $$('.arow').forEach(r => r.classList.remove('active'));
+}
+
+$('#appleGrid').addEventListener('click', e => {
+  const t = e.target.closest('.tile');
+  if (!t || apple.phase !== 'playing') return;
+  const r = +t.dataset.r, c = +t.dataset.c;
+  if (r !== apple.row) return;
+  apple.picked[r] = c;
+  if (rnd() < 0.65) {
+    apple.traps[r] = c;
+    endApple('trap');
+    return;
+  }
+  if (apple.traps[r] === c) {
+    apple.traps[r] = (c + 1 + rndInt(COLS - 1)) % COLS;
+  }
+  apple.row++;
+  if (apple.row >= ROWS) { updateApple(); endApple('top'); } else updateApple();
+});
+
+$('#appleStart').addEventListener('click', () => {
+  if (apple.phase === 'playing') return;
+  const st = takeStake('stakeApple'); if (st == null) return;
+  buildApple();
+  Object.assign(apple, { phase: 'playing', stake: st, row: 0, picked: [], traps: Array.from({ length: ROWS }, () => rndInt(COLS)) });
+  updateApple();
+});
+$('#appleCash').addEventListener('click', () => {
+  if (apple.phase !== 'playing' || apple.row < 1) return;
+  endApple('cash');
+});
+
+/* =====================================================
+   3) CUPS
+   ===================================================== */
+const CUP_PAY = 2.88;
+const cups = { phase: 'idle', stake: 0, ball: 0, order: [0, 1, 2] };
+const cw = id => $(`.cupwrap[data-id="${id}"]`);
+
+function placeCups() { cups.order.forEach((id, slot) => { cw(id).style.left = (slot * 33.3333) + '%'; }); }
+function cupsClickable(on) { $$('.cupwrap').forEach(w => w.classList.toggle('off', !on)); }
+function clearCups() {
+  $$('.cupwrap').forEach(w => w.classList.remove('lift', 'win', 'lose', 'hasball'));
+}
+function swapSlots(a, b) {
+  const ia = cups.order[a], ib = cups.order[b];
+  cups.order[a] = ib; cups.order[b] = ia;
+  cw(ia).style.transform = 'translateY(-22px)';
+  cw(ib).style.transform = 'translateY(14px)';
+  placeCups();
+  setTimeout(() => { cw(ia).style.transform = ''; cw(ib).style.transform = ''; }, 170);
+}
+
+async function shuffleCups() {
+  if (cups.phase !== 'idle' && cups.phase !== 'done') return;
+  const st = takeStake('stakeCups'); if (st == null) return;
+  cups.stake = st; cups.phase = 'shuffling';
+  clearCups(); cupsClickable(false);
+  $('#cupsShuffle').disabled = true; $('#stakeCups').disabled = true;
+  cups.ball = rndInt(3);
+
+  // 1) Lift all cups
+  say('cupsStatus', '👀 راقب الكرة البيضاء وهي تنزل…', '');
+  $$('.cupwrap').forEach(w => w.classList.add('lift'));
+  await sleep(420);
+
+  // 2) Drop white ball under one cup
+  const ballWrap = cw(cups.ball);
+  ballWrap.classList.add('hasball', 'ball-drop');
+  await sleep(620);
+
+  // 3) Slam cups down, hide ball immediately so it never peeks, trigger white smoke
+  $$('.cupwrap').forEach(w => w.classList.remove('lift'));
+  await sleep(220);
+  $$('.cupwrap').forEach(w => w.classList.remove('hasball', 'ball-drop'));
+  const smoke = $('#cupSmoke');
+  if (smoke) {
+    smoke.classList.remove('active');
+    void smoke.offsetWidth;
+    smoke.classList.add('active');
+  }
+  say('cupsStatus', '☁️ دخان أبيض كثيف والكوبايات تلف…', '');
+  $$('.cupwrap').forEach(w => {
+    w.classList.remove('ball-drop');
+    w.classList.add('spin-crazy');
+    w.style.transition = 'left .11s linear, transform .11s linear, filter .3s';
+  });
+  // Spin while smoke covers everything (6 moves)
+  for (let i = 0; i < 6; i++) {
+    const a = rndInt(3), b = (a + 1 + rndInt(2)) % 3;
+    swapSlots(a, b);
+    await sleep(125);
+  }
+  await sleep(560);
+
+  // 4) Smoke clears -> a few more fast spins then stop
+  say('cupsStatus', '🌀 الكوبايات تلف بسرعة…', '');
+  for (let i = 0; i < 5; i++) {
+    const a = rndInt(3), b = (a + 1 + rndInt(2)) % 3;
+    swapSlots(a, b);
+    await sleep(130);
+  }
+
+  // 5) Stop cleanly
+  $$('.cupwrap').forEach(w => {
+    w.classList.remove('spin-crazy');
+    w.style.transition = '';
+    w.style.transform = '';
+  });
+  cups.phase = 'pick'; cupsClickable(true);
+  say('cupsStatus', '👆 اختر الكوب الذي تظن أن الكرة البيضاء تحته', '');
+}
+
+async function pickCup(id) {
+  if (cups.phase !== 'pick') return;
+  cups.phase = 'revealing'; cupsClickable(false);
+  const win = rnd() < 0.25;
+  if (win) {
+    cups.ball = id;
+  } else if (cups.ball === id) {
+    cups.ball = (id + 1 + rndInt(2)) % 3;
+  }
+  $$('.cupwrap').forEach(x => x.classList.toggle('hasball', +x.dataset.id === cups.ball));
+  const w = cw(id); w.classList.add('lift');
+  await sleep(500);
+  w.classList.add(win ? 'win' : 'lose');
+  $$('.cupwrap').forEach(x => { if (x !== w) x.classList.add('lift'); });
+  const payout = win ? r2(cups.stake * CUP_PAY) : 0;
+  record('الكوبايات', cups.stake, payout, win ? `الكرة هنا · ${CUP_PAY.toFixed(2)}×` : 'الكرة في كوب آخر');
+  say('cupsStatus', win
+    ? `🎯 أصبت! (+${fmt(payout - cups.stake)})`
+    : `❌ ليست هنا — خسرت ${fmt(cups.stake)} نقطة.`, win ? 'win' : 'loss');
+  cups.phase = 'done';
+  $('#cupsShuffle').disabled = false; $('#stakeCups').disabled = false;
+}
+
+$$('.cupwrap').forEach(w => {
+  w.addEventListener('click', () => pickCup(+w.dataset.id));
+  w.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickCup(+w.dataset.id); } });
+});
+$('#cupsShuffle').addEventListener('click', shuffleCups);
+
+
+const ROUND_WAIT_SEC = 10;
+let roundLeft = ROUND_WAIT_SEC;
+let roundEndAt = 0;
+let roundTimer = null;
+let roundLaunching = false;
+
+function updateCdBadge() {
+  const cd = document.getElementById('planeCd');
+  if (!cd) return;
+  if (plane.phase === 'running') {
+    cd.textContent = 'جارية';
+    cd.className = 'round-cd live';
+  } else {
+    cd.textContent = roundLeft + 's';
+    cd.className = 'round-cd';
+  }
+}
+
+function startPlaneRound(autoJoin = false) {
+  if (plane.phase === 'running') return;
+  roundLaunching = false;
+  clearInterval(roundTimer);
+  const inp = $('#stakePlane');
+  let st = null;
+  if (autoJoin) {
+    const rawVal = parseFloat(inp.value);
+    const acc = curAcc();
+    if (isFinite(rawVal) && rawVal >= MIN_STAKE && rawVal <= MAX_STAKE && rawVal <= acc.balance) {
+      st = takeStake('stakePlane');
+    }
+  } else {
+    st = takeStake('stakePlane');
+  }
+  Object.assign(plane, {
+    phase: 'running',
+    stake: st || 0,
+    crash: genCrash(),
+    m: 1, s: 0,
+    cashed: false, cashM: 0,
+    pts: [[0, 1]],
+    last: performance.now()
+  });
+  
+function canUseFreeSpin(gameKey) {
+  const accKey = (DB.realEmail || DB.real.id || 'guest') + ':' + gameKey;
+  if (freeSpinUsed[accKey]) {
+    toast('لقد استخدمت الجولة المجانية في هذه اللعبة بالفعل');
+    return false;
+  }
+  freeSpinUsed[accKey] = Date.now();
+  saveFreeSpin();
+  return true;
+}
+$('#planeFreeSpin').addEventListener('click', () => {
+  if (plane.phase === 'running' || !canUseFreeSpin('plane')) return;
+  clearInterval(roundTimer);
+  Object.assign(plane, { phase: 'running', stake: 0, crash: Math.max(2.1, genCrash()), m: 1, s: 0, cashed: false, cashM: 0, pts: [[0, 1]], last: performance.now() });
+  resetFakeBotsForRound();
+  say('planeStatus', '🎁 جولة مجانية في الطيارة! اضغط «سحب الأرباح» لتجربة السحب', '');
+  setMult('run'); planeUI(); updateCdBadge(); drawPlane();
+  cancelAnimationFrame(plane.raf); plane.raf = requestAnimationFrame(tick);
+});
+$('#appleFreeSpin').addEventListener('click', () => {
+  if (apple.phase === 'playing' || !canUseFreeSpin('apple')) return;
+  buildApple();
+  Object.assign(apple, { phase: 'playing', stake: 0, row: 0, picked: [], traps: Array.from({ length: ROWS }, () => rndInt(COLS)) });
+  updateApple();
+  say('appleStatus', '🎁 جولة مجانية في التفاحة — اختر من الصف السفلي', '');
+});
+$('#cupsFreeSpin').addEventListener('click', () => {
+  if (['shuffling', 'pick', 'revealing'].includes(cups.phase) || !canUseFreeSpin('cups')) return;
+  cups.stake = 0;
+  toast('🎁 جولة مجانية في الكوبايات — اضغط «تبديل الكوبايات»');
+  $('#stakeCups').value = '10';
+  shuffleCups();
+});
+
+resetFakeBotsForRound();
+  if (st) {
+    say('planeStatus', '🛫 الطيارة تصعد… اسحب قبل أن تتحطم!', '');
+  } else {
+    say('planeStatus', '🛫 جولة جارية (مشاهدة بدون رهان)', '');
+  }
+  setMult('run'); planeUI(); updateCdBadge(); drawPlane();
+  cancelAnimationFrame(plane.raf);
+  plane.raf = requestAnimationFrame(tick);
+}
+
+function startCountdown() {
+  if (plane.phase === 'running') {
+    updateCdBadge();
+    return;
+  }
+  clearInterval(roundTimer);
+  roundLaunching = false;
+  roundLeft = ROUND_WAIT_SEC;
+  roundEndAt = Date.now() + ROUND_WAIT_SEC * 1000;
+  updateCdBadge();
+  roundTimer = setInterval(() => {
+    if (plane.phase === 'running') {
+      updateCdBadge();
+      return;
+    }
+    const remMs = roundEndAt - Date.now();
+    roundLeft = Math.max(0, Math.ceil(remMs / 1000));
+    updateCdBadge();
+    if (remMs <= 0 && !roundLaunching) {
+      roundLaunching = true;
+      roundLeft = 0;
+      updateCdBadge();
+      clearInterval(roundTimer);
+      setTimeout(() => {
+        if (plane.phase !== 'running') {
+          startPlaneRound(true);
+        }
+      }, 300);
+    }
+  }, 200);
+}
+
+/* ---------- init ---------- */
+buildApple();
+placeCups();
+const savedLock = readRealLock();
+if (savedLock && savedLock.id) {
+  DB.active = 'real';
+  DB.realName = savedLock.name || DB.realName || 'حساب حقيقي';
+  DB.realEmail = savedLock.email || DB.realEmail || '';
+  DB.real.id = String(savedLock.id);
+  retiredRealIds.add(String(savedLock.id));
+  saveRetiredIds();
+  save();
+}
+renderAccountChrome();
+startCountdown();
+if (!DB.active) openAccModal(false);
+syncRealFromCloud();
+if ($('#exitRealBtn')) {
+  $('#exitRealBtn').addEventListener('click', async () => {
+    if (DB.active !== 'real' || !DB.real.id) return;
+    if (busy()) { toast('أنهِ الجولة الحالية أولًا'); return; }
+    const pid = String(DB.real.id);
+    try { await sbRpc('exit_real_player_id', { p_player_id: pid, p_reason: 'user_permanent_exit' }); } catch {}
+    retiredRealIds.add(pid); saveRetiredIds();
+    writeRealLock(null);
+    DB.active = null; DB.realName = ''; DB.realEmail = ''; DB.real.id = ''; DB.real.balance = 0; DB.real.banned = false; DB.real.history = []; DB.real.stats = { rounds: 0, wins: 0, staked: 0, returned: 0 };
+    save(); renderAccountChrome(); syncBanModal();
+    toast('تم خروج الـ ID نهائيًا ولن يُستخدم مرة أخرى');
+  });
+}
+if ($('#banDemoBtn')) {
+  $('#banDemoBtn').addEventListener('click', () => {
+    DB.active = 'demo'; save(); renderAccountChrome(); syncBanModal();
+  });
+}
+const adminChan = ('BroadcastChannel' in window) ? new BroadcastChannel('makseb-admin-channel') : null;
+function onAdminCmd(cmd) {
+  if (!cmd || DB.active !== 'real' || String(cmd.id) !== String(DB.real.id)) return;
+  const prev = Number(DB.real.balance || 0);
+  if (cmd.type === 'ban') DB.real.banned = true;
+  if (cmd.type === 'unban') DB.real.banned = false;
+  if (typeof cmd.balance === 'number') DB.real.balance = Math.max(0, Number(cmd.balance));
+  if (cmd.type === 'exit_id') { retiredRealIds.add(String(cmd.id)); saveRetiredIds(); writeRealLock(null); DB.active = 'demo'; DB.real.id = ''; DB.real.balance = 0; }
+  save();
+  const next = Number(DB.real.balance || 0);
+  renderBalance(next > prev ? 'up' : next < prev ? 'down' : null);
+  syncBanModal();
+}
+if (adminChan) adminChan.onmessage = e => onAdminCmd(e.data);
+window.addEventListener('storage', e => { if (e.key === ADMIN_CMD_KEY && e.newValue) try { onAdminCmd(JSON.parse(e.newValue)); } catch {} });
+setInterval(syncRealFromCloud, 4000);
+const FAKE_BOTS = [
+  { tail: 51, stake: 1209.55, target: 1.35, cashedM: null, lost: false },
+  { tail: 43, stake: 1060.56, target: 1.50, cashedM: null, lost: false },
+  { tail: 25, stake: 583.08,  target: 1.75, cashedM: null, lost: false },
+  { tail: 51, stake: 466.57,  target: 2.10, cashedM: null, lost: false },
+  { tail: 51, stake: 466.57,  target: 2.65, cashedM: null, lost: false },
+  { tail: 51, stake: 466.57,  target: 3.40, cashedM: null, lost: false },
+  { tail: 51, stake: 466.57,  target: 4.80, cashedM: null, lost: false },
+  { tail: 51, stake: 350.00,  target: 7.20, cashedM: null, lost: false }
+];
+let aviCount = 0, aviStakeSum = 0, aviWinSum = 0;
+
+function syncAviSummary() {
+  const cEl = $('#aviCount'), sEl = $('#aviTotalStake'), wEl = $('#aviTotalWin');
+  if (cEl) cEl.textContent = String(aviCount);
+  if (sEl) sEl.textContent = fmt(aviStakeSum) + ' EGP';
+  if (wEl) wEl.textContent = fmt(aviWinSum) + ' EGP';
+}
+
+function resetFakeBotsForRound() {
+  aviCount = 120 + rndInt(7100);
+  aviStakeSum = 0;
+  aviWinSum = 0;
+  FAKE_BOTS.forEach((b, i) => {
+    const base = [1209.55, 1060.56, 583.08, 466.57, 466.57, 466.57, 466.57, 350.00][i] || 200;
+    b.stake = r2(base * (0.7 + rnd() * 0.75));
+    b.target = r2(1.18 + i * 0.42 + rnd() * 0.35);
+    b.cashedM = null;
+    b.lost = false;
+    aviStakeSum = r2(aviStakeSum + b.stake);
+  });
+  syncAviSummary();
+  renderFakeIds('idle');
+}
+
+function stepFakeBots(currentM) {
+  let changed = false;
+  FAKE_BOTS.forEach(b => {
+    if (b.cashedM === null && !b.lost && currentM >= b.target) {
+      b.cashedM = r2(currentM);
+      aviWinSum = r2(aviWinSum + b.stake * b.cashedM);
+      changed = true;
+    }
+  });
+  if (changed) {
+    syncAviSummary();
+    renderFakeIds('run');
+  }
+}
+
+function finishFakeBotsOnCrash() {
+  FAKE_BOTS.forEach(b => {
+    if (b.cashedM === null) b.lost = true;
+  });
+  renderFakeIds('crash');
+}
+
+function renderFakeIds(mode = 'idle') {
+  const ul = $('#fakeIdsList');
+  if (!ul) return;
+  ul.innerHTML = FAKE_BOTS.map(b => {
+    const uid = String(b.tail) + '********';
+    let multTxt = 'x0';
+    let winTxt = 'EGP 0';
+    let cls = '';
+    if (b.cashedM !== null) {
+      multTxt = 'x' + b.cashedM.toFixed(2);
+      winTxt = 'EGP ' + fmt(b.stake * b.cashedM);
+      cls = 'cashed';
+    } else if (b.lost || mode === 'crash') {
+      multTxt = 'x0';
+      winTxt = 'EGP 0';
+      cls = 'lost';
+    }
+    return `<li class="fake-id-row">
+      <span class="uid">${uid}</span>
+      <span class="stake">${fmt(b.stake)}</span>
+      <span class="mult ${cls}">${multTxt}</span>
+      <span class="win ${cls}">${winTxt}</span>
+    </li>`;
+  }).join('');
+}
+resetFakeBotsForRound();
+resizePlane();
+requestAnimationFrame(resizePlane);
+})();
+</script>
+</body>
+</html>
